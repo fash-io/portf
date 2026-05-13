@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { BLACK, MID, WHITE } from "../constants";
+import { BLACK, MID, MIDLIGHT, WHITE } from "../constants";
 import { useEffect, useState } from "react";
 import { SplitText } from "gsap/all";
 
@@ -81,13 +81,17 @@ export default function ContactSection() {
       duration: 1,
       stagger: 0.12,
       ease: "power3.out",
-    }).from(spotifyRef.current, {
-      rotate: 0,
-      opacity: 0,
-      scale: 1.1,
-      duration: 1.3,
-      ease: "power3.out",
-    });
+    }).from(
+      spotifyRef.current,
+      {
+        rotate: 0,
+        opacity: 0,
+        scale: 1.1,
+        duration: 1.3,
+        ease: "power3.out",
+      },
+      "+=2",
+    );
 
     gsap.from(bottomRef.current?.children, {
       opacity: 0,
@@ -159,7 +163,7 @@ export default function ContactSection() {
             flexDirection: isMobile ? "column" : "row",
             flex: 1,
             alignItems: isMobile ? "" : "center",
-            padding: "2rem 0",
+            padding: isMobile ? "2rem 0" : "2rem 5rem 2rem 0",
           }}
         >
           <div
@@ -244,12 +248,11 @@ export default function ContactSection() {
             favourfasi46@gmail.com
           </a>
           <a
-            href="https://wa.me/23409073165770?text="
+            href="https://wa.me/23409073165770"
             style={{
-              fontFamily: "'DM Serif Display', serif",
               fontStyle: "italic",
               fontSize: "clamp(1rem, 2vw, 1.6rem)",
-              color: "#aaa",
+              color: MIDLIGHT,
               textDecoration: "none",
               borderBottom: "0.5px solid #444",
               paddingBottom: "0.25rem",
@@ -264,8 +267,8 @@ export default function ContactSection() {
             }
             onMouseLeave={(e) =>
               gsap.to(e.currentTarget, {
-                color: "#aaa",
-                borderColor: "#444",
+                color: MIDLIGHT,
+                borderColor: MID,
                 duration: 0.2,
               })
             }

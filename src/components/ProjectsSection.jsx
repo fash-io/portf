@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { BLACK, MID, projects, WHITE } from "../constants";
+import { BLACK, MID, projects, WHITE, WHITE_HOVER } from "../constants";
 
 export default function ProjectsSection() {
   const containerRef = useRef(null);
@@ -17,7 +17,7 @@ export default function ProjectsSection() {
           ease: "power2.out",
           scrollTrigger: {
             trigger: ref,
-            start: "top 50%",
+            start: "top 70%",
           },
         });
       });
@@ -25,11 +25,11 @@ export default function ProjectsSection() {
 
   const handleEnter = (e) => {
     const card = e.currentTarget;
-    gsap.killTweensOf(card); // ✅ prevent animation queue buildup
+    gsap.killTweensOf(card);
     gsap.killTweensOf(card.querySelector("[data-arrow]"));
 
     gsap.to(card, {
-      backgroundColor: "#f0ede6",
+      backgroundColor: WHITE_HOVER,
       duration: 0.25,
       ease: "power2.out",
     });
@@ -43,7 +43,7 @@ export default function ProjectsSection() {
 
   const handleLeave = (e) => {
     const card = e.currentTarget;
-    gsap.killTweensOf(card); // ✅ kill before reversing
+    gsap.killTweensOf(card);
     gsap.killTweensOf(card.querySelector("[data-arrow]"));
 
     gsap.to(card, {

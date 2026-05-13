@@ -1,9 +1,11 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import Marquee from "./Marquee";
 import { BLACK, MID } from "../constants";
 import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/all";
+
+const navLinks = ["about.tsx", "projects.tsx", "contact.tsx"];
 
 export default function HeroSection() {
   const containerRef = useRef(null);
@@ -12,6 +14,16 @@ export default function HeroSection() {
   const descRef = useRef(null);
   const navlinksRef = useRef(null);
   const imageRef = useRef(null);
+  const scrollPositions = useRef([]);
+
+  useEffect(() => {
+    navLinks.map((link, i) => {
+      let s = link.replace(".tsx", "");
+      const el = document.querySelector(`#${s}`);
+      const rect = el.getBoundingClientRect();
+      scrollPositions.current[i] = rect.y;
+    });
+  }, []);
 
   const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
@@ -120,14 +132,14 @@ export default function HeroSection() {
           <div
             ref={textRef}
             style={{
-              fontFamily: "'Space Mono', monospace",
-              fontSize: "0.75rem",
+              fontSize: "0.85rem",
               letterSpacing: "0.2em",
               textTransform: "uppercase",
               color: MID,
               marginBottom: "1rem",
               marginTop: "1rem",
             }}
+            className="pix"
           >
             Creative Developer
           </div>
@@ -215,8 +227,9 @@ export default function HeroSection() {
             }}
           >
             <img
-              src="/IMG_2213_3.png"
+              src="/main_img.png"
               alt="Portfolio"
+              loading="eager"
               style={{
                 width: "100%",
                 height: "100%",
@@ -250,10 +263,10 @@ export default function HeroSection() {
               }}
               ref={navlinksRef}
             >
-              {["about.tsx", "projects.tsx", "contact.tsx"].map((s) => (
+              {navLinks.map((s, i) => (
                 <li key={s} style={{ textAlign: "right" }}>
-                  <a
-                    href={`#${s.replace(".tsx", "")}`}
+                  <span
+                    className="pix"
                     style={{
                       fontSize: "0.8rem",
                       letterSpacing: "0.12em",
@@ -263,6 +276,12 @@ export default function HeroSection() {
                       transition: "opacity 0.2s",
                       cursor: "pointer",
                     }}
+                    onClick={() => {
+                      window.scrollTo({
+                        behavior: "smooth",
+                        top: scrollPositions.current[i],
+                      });
+                    }}
                     onMouseEnter={(e) => {
                       gsap.to(e.target, { opacity: 0.4, duration: 0.2 });
                     }}
@@ -271,7 +290,7 @@ export default function HeroSection() {
                     }}
                   >
                     {s}
-                  </a>
+                  </span>
                 </li>
               ))}
             </ul>

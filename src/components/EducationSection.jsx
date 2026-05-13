@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { BLACK, educationData, MID } from "../constants";
+import { BLACK, educationData, MID, WHITE_HOVER } from "../constants";
 
 export default function EducationSection() {
   const containerRef = useRef(null);
@@ -41,7 +41,7 @@ export default function EducationSection() {
           }}
           onMouseEnter={(e) => {
             gsap.to(e.currentTarget, {
-              backgroundColor: "#f0ede6",
+              backgroundColor: WHITE_HOVER,
               duration: 0.3,
             });
           }}

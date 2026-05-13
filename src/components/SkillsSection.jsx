@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { BLACK, MID, skills } from "../constants";
+import { BLACK, BORDER, MID, skills } from "../constants";
 
 export default function SkillsSection() {
   const containerRef = useRef(null);
@@ -75,16 +75,22 @@ export default function SkillsSection() {
             <br />
             TOOLS.
           </div>
-          <img
-            src="/jack.png"
-            style={{
-              width: "15rem",
-              margin: "0 auto",
-              display: "block",
-            }}
-            className="object-cover rotate-12"
-            alt=""
-          />
+          <div className="rotate-12 hover:scale-150 hover:rotate-0 duration-300 w-fit mx-auto group">
+            <img
+              src="/jack.png"
+              style={{
+                width: "15rem",
+              }}
+              className="object-cover"
+            />
+            <img
+              src="/jack_color.png"
+              style={{
+                width: "15rem",
+              }}
+              className="object-cover absolute inset-0 group-hover:opacity-100 opacity-0 duration-300"
+            />
+          </div>
           <span
             style={{
               textAlign: "right",
@@ -106,7 +112,8 @@ export default function SkillsSection() {
             data-skill-item
             style={{
               padding: "2.5rem 0",
-              borderBottom: i !== skills.length - 1 ? `1px solid #ddd` : "none",
+              borderBottom: i !== skills.length - 1 ? `1px solid` : "none",
+              borderColor: BORDER,
               display: "grid",
               gridTemplateColumns: "1fr auto",
               gap: "2rem",

@@ -20,6 +20,8 @@
   --font-secondary: "delicatus", sans-serif;
   --color-white: "#f5f3ee";
   --color-black: "#0a0a0a";
+  /* --color-white: "#0a0a0a";
+  --color-black: "#f5f3ee"; */
 }
 
 @layer base {
@@ -38,6 +40,10 @@
   h2 {
     @apply font-heading;
   }
+}
+
+body {
+  scroll-behavior: smooth;
 }
 
 .spin-circle {

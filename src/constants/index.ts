@@ -1,6 +1,13 @@
+// export const BLACK = "#f5f3ee";
+// export const WHITE = "#0a0a0a";
+// export const MID = "#ccc";
 export const BLACK = "#0a0a0a";
 export const WHITE = "#f5f3ee";
+export const WHITE_HOVER = "#f0ede6";
+export const BLACK_HOVER = "#0b0b0b";
 export const MID = "#888";
+export const MIDLIGHT = "#aaa";
+export const BORDER = "#ddd";
 
 export const skills = [
   {
