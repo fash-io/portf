@@ -5,6 +5,7 @@ import { BLACK, MID, skills } from "../constants";
 
 export default function SkillsSection() {
   const containerRef = useRef(null);
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
   useGSAP(() => {
     gsap.set(containerRef.current?.querySelectorAll("[data-skill-item]"), {
@@ -89,7 +90,7 @@ export default function SkillsSection() {
               textAlign: "right",
               display: "block",
               color: "transparent",
-              WebkitTextStroke: `2px ${BLACK}`,
+              WebkitTextStroke: `${isMobile ? "1" : "2"}px ${BLACK}`,
               overflow: "hidden",
             }}
           >

@@ -13,8 +13,7 @@ export default function ProjectsSection() {
       .forEach((ref) => {
         gsap.from(ref, {
           opacity: 0,
-          xPercent: -20,
-          duration: 0.4,
+          xPercent: -10,
           ease: "power2.out",
           scrollTrigger: {
             trigger: ref,

@@ -153,7 +153,7 @@ export default function HeroSection() {
               style={{
                 display: "block",
                 color: "transparent",
-                WebkitTextStroke: `2px ${BLACK}99`,
+                WebkitTextStroke: `${isMobile ? "1" : "2"}px ${BLACK}99`,
                 overflow: "hidden",
               }}
             >

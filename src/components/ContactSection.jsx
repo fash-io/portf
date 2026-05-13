@@ -159,14 +159,14 @@ export default function ContactSection() {
             flexDirection: isMobile ? "column" : "row",
             flex: 1,
             alignItems: isMobile ? "" : "center",
-            overflow: "hidden",
+            padding: "2rem 0",
           }}
         >
           <div
             ref={headingRef}
             className="font-heading"
             style={{
-              fontSize: "clamp(4rem, 9vw, 8rem)",
+              fontSize: "clamp(3.5rem, 7vw, 8rem)",
               lineHeight: 0.92,
               letterSpacing: "-0.02em",
               color: WHITE,
@@ -183,7 +183,9 @@ export default function ContactSection() {
             >
               make
             </h1>
-            <div style={{ overflow: "hidden" }}>something.</div>
+            <div style={{ overflow: "hidden " }} className="line-clamp-1">
+              something.
+            </div>
           </div>
 
           <iframe
