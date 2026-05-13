@@ -166,3 +166,11 @@ export const DIGITS = {
     [X, X, BL, BR],
   ],
 };
+
+export const socialLinks = [
+  {image: "/icons/github.svg", link: 'https://github.com/fash-io'},
+  {image: "/icons/linkedin.png", link: 'https://www.linkedin.com/in/favour-fasipe-1a69b732a/'},
+  {image: "/icons/phone.svg", link: 'tel:+2349073165770'},
+  {image: "/icons/whatsapp.svg", link: 'https://wa.me/2349073165770'},
+  // {image: "/icons/x.svg", link: 'https://x.com/favourfasi48'},
+]

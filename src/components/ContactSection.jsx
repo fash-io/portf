@@ -1,66 +1,16 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { BLACK, MID, MIDLIGHT, WHITE } from "../constants";
-import { useEffect, useState } from "react";
+import { BLACK, MID, socialLinks, WHITE } from "../constants";
 import { SplitText } from "gsap/all";
-
-function LiveClock() {
-  const [time, setTime] = useState("");
-
-  useEffect(() => {
-    const tick = () => {
-      const t = new Date().toLocaleTimeString("en-US", {
-        timeZone: "Africa/Lagos",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-      });
-      setTime(t);
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <div
-      style={{
-        fontFamily: "'Space Mono', monospace",
-        textAlign: "right",
-        lineHeight: 1.4,
-      }}
-    >
-      <div
-        style={{
-          fontSize: "0.6rem",
-          letterSpacing: "0.15em",
-          textTransform: "uppercase",
-          color: MID,
-        }}
-      >
-        Abuja, Nigeria
-      </div>
-      <div
-        style={{
-          fontSize: "1rem",
-          letterSpacing: "0.08em",
-          color: "#888",
-          marginTop: "0.25rem",
-          fontVariantNumeric: "tabular-nums",
-        }}
-      >
-        {time}
-      </div>
-    </div>
-  );
-}
+import { LiveClock } from "./LiveClock";
 
 export default function ContactSection() {
   const footerRef = useRef(null);
   const containerRef = useRef(null);
   const headingRef = useRef(null);
   const bottomRef = useRef(null);
+  const dockRef = useRef(null);
   const spotifyRef = useRef(null);
   const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
@@ -81,17 +31,24 @@ export default function ContactSection() {
       duration: 1,
       stagger: 0.12,
       ease: "power3.out",
-    }).from(
-      spotifyRef.current,
-      {
-        rotate: 0,
+    })
+      .from(dockRef.current.querySelectorAll("li"), {
+        yPercent: -1000,
         opacity: 0,
-        scale: 1.1,
-        duration: 1.3,
         ease: "power3.out",
-      },
-      "+=2",
-    );
+        stagger: 0.2,
+      })
+      .from(
+        spotifyRef.current,
+        {
+          rotate: 0,
+          opacity: 0,
+          scale: 1.1,
+          duration: 1.3,
+          ease: "power3.out",
+        },
+        "+=2",
+      );
 
     gsap.from(bottomRef.current?.children, {
       opacity: 0,
@@ -105,6 +62,61 @@ export default function ContactSection() {
         once: true,
       },
     });
+
+    let dock = dockRef.current;
+    let icons = dock.querySelectorAll("li");
+    let firstIcon = icons[0];
+
+    let min = 48;
+    let max = 120;
+    let bound = min * Math.PI;
+
+    gsap.set(icons, {
+      transformOrigin: "50% 120%",
+      height: 40,
+    });
+
+    gsap.set(dock, {
+      position: "relative",
+      height: 60,
+    });
+
+    dock.addEventListener("mousemove", (event) => {
+      let offset = dock.getBoundingClientRect().left + firstIcon.offsetLeft;
+      updateIcons(event.clientX - offset);
+    });
+
+    dock.addEventListener("mouseleave", () => {
+      gsap.to(icons, {
+        duration: 0.3,
+        scale: 1,
+        x: 0,
+      });
+    });
+
+    function updateIcons(pointer) {
+      for (let i = 0; i < icons.length; i++) {
+        let icon = icons[i];
+        let distance = i * min + min / 2 - pointer;
+        // eslint-disable-next-line no-useless-assignment
+        let x = 0;
+        let scale = 1;
+
+        if (-bound < distance && distance < bound) {
+          let rad = (distance / min) * 0.5;
+          scale = 1 + (max / min - 1) * Math.cos(rad);
+          x = 2 * (max - min) * Math.sin(rad);
+        } else {
+          x = (-bound < distance ? 2 : -2) * (max - min);
+        }
+
+        gsap.to(icon, {
+          duration: 0.3,
+          x: x,
+          scale: scale,
+        });
+      }
+    }
   }, []);
 
   return (
@@ -213,9 +225,10 @@ export default function ContactSection() {
           style={{
             display: "flex",
             gap: "1rem",
-            alignItems: "flex-end",
+            justifyContent: "space-between",
             borderTop: "0.5px solid #1f1f1f",
             paddingTop: "1.5rem",
+            flexDirection: isMobile ? "column" : "row",
           }}
         >
           <a
@@ -247,34 +260,43 @@ export default function ContactSection() {
           >
             favourfasi46@gmail.com
           </a>
-          <a
-            href="https://wa.me/23409073165770"
+
+          <div
             style={{
-              fontStyle: "italic",
-              fontSize: "clamp(1rem, 2vw, 1.6rem)",
-              color: MIDLIGHT,
-              textDecoration: "none",
-              borderBottom: "0.5px solid #444",
-              paddingBottom: "0.25rem",
-              transition: "color 0.2s, border-color 0.2s",
+              display: "flex",
+              justifyContent: "center",
             }}
-            onMouseEnter={(e) =>
-              gsap.to(e.currentTarget, {
-                color: WHITE,
-                borderColor: WHITE,
-                duration: 0.2,
-              })
-            }
-            onMouseLeave={(e) =>
-              gsap.to(e.currentTarget, {
-                color: MIDLIGHT,
-                borderColor: MID,
-                duration: 0.2,
-              })
-            }
           >
-            09073165770
-          </a>
+            <ul
+              ref={dockRef}
+              style={{
+                display: "inline-flex",
+                justifyContent: "center",
+                alignItems: "flex-end",
+                height: 40,
+                listStyle: "none",
+              }}
+            >
+              {socialLinks.map(({ image, link }) => (
+                <li
+                  key={link}
+                  style={{ width: 40, height: 40, margin: "0 4px" }}
+                >
+                  <a style={{ display: "block", height: "100%" }} href={link}>
+                    <img
+                      style={{
+                        display: "block",
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "contain",
+                      }}
+                      src={image}
+                    />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <style>{`

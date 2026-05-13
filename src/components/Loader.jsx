@@ -70,7 +70,7 @@ export default function Loader({ onComplete }) {
       <div
         className="line"
         style={{
-          overflowY: "hidden",
+          overflow: "hidden",
           backgroundColor: BLACK,
           height: "100%",
           width: "100%",
@@ -80,7 +80,7 @@ export default function Loader({ onComplete }) {
           padding: numPad,
         }}
       >
-        <div style={{ height: numHeight, overflowY: "hidden" }}>
+        <div style={{ height: numHeight, overflow: "hidden" }}>
           <div
             className="pix"
             ref={loaderRef}
