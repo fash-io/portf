@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "mileast, sans-serif";
+  src: url("/fonts/Mileast.otf");
+}
+
+@font-face {
+  font-family: "delicatus, sans-serif";
+  src: url("/fonts/Selicatus.ttf");
+}
+
 @theme {
   --font-sans: "'Space Mono', monospace";
   --font-heading: "mileast", sans-serif;
@@ -18,7 +28,7 @@
   a,
   button,
   .pix {
-    @apply font-secondary! scale-y-110;
+    @apply font-secondary!;
   }
   h1,
   h2 {

@@ -159,6 +159,7 @@ export default function ContactSection() {
             flexDirection: isMobile ? "column" : "row",
             flex: 1,
             alignItems: isMobile ? "" : "center",
+            overflow: "hidden",
           }}
         >
           <div
@@ -190,7 +191,7 @@ export default function ContactSection() {
             style={{
               borderRadius: "12px",
               aspectRatio: "auto",
-              rotate: "12deg",
+              rotate: "6deg",
             }}
             src="https://open.spotify.com/embed/album/07iqzVICrgPFOpXem6MEpU?utm_source=generator"
             height="352"
