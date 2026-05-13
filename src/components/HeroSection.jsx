@@ -1,0 +1,298 @@
+import { useRef } from "react";
+import gsap from "gsap";
+import Marquee from "./Marquee";
+import { BLACK, MID } from "../constants";
+import { useGSAP } from "@gsap/react";
+import { SplitText } from "gsap/all";
+
+export default function HeroSection() {
+  const containerRef = useRef(null);
+  const nameRef = useRef(null);
+  const textRef = useRef(null);
+  const descRef = useRef(null);
+  const navlinksRef = useRef(null);
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+
+  useGSAP(() => {
+    if (!containerRef.current) return;
+
+    const tl = gsap.timeline();
+    const titleSplit = SplitText.create(nameRef.current, { type: "chars" });
+
+    tl.from(
+      textRef.current,
+      { opacity: 0, y: 30, duration: 0.8, ease: "power2.out" },
+      0,
+    )
+      .from(
+        titleSplit.chars,
+        {
+          yPercent: 200,
+          stagger: 0.02,
+          duration: 0.8,
+          ease: "power2.out",
+        },
+        0.2,
+      )
+      .from(
+        descRef.current,
+        { opacity: 0, x: 30, duration: 0.8, ease: "power2.out" },
+        0.4,
+      )
+      .from(
+        navlinksRef.current?.querySelectorAll("li"),
+        {
+          opacity: 0,
+          xPercent: 100,
+          duration: 0.8,
+          ease: "power2.out",
+          stagger: 0.1,
+        },
+        0.4,
+      );
+
+    gsap.to(nameRef.current, {
+      y: 50,
+      scrollTrigger: {
+        trigger: containerRef.current,
+        start: "top top",
+        end: "bottom top",
+        scrub: 1,
+      },
+    });
+
+    if (!isMobile) {
+      const heroTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current.querySelector("section"),
+          start: "1% top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      heroTl.to(containerRef.current.querySelector("section"), {
+        rotate: 4,
+        scale: 0.8,
+        yPercent: 30,
+        ease: "power1.inOut",
+      });
+    }
+  }, []);
+
+  return (
+    <section
+      ref={containerRef}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        overflow: "hidden",
+      }}
+    >
+      <section
+        style={{
+          height: "100vh",
+          display: "flex",
+          flexDirection: isMobile ? "column" : "row",
+          position: "relative",
+          borderBottom: `1px solid ${BLACK}`,
+          overflow: "hidden",
+          padding: "3rem 3rem 4rem",
+          justifyContent: "space-between",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "flex-end",
+            position: "relative",
+            order: isMobile ? "2" : "1",
+          }}
+        >
+          <div
+            ref={textRef}
+            style={{
+              fontFamily: "'Space Mono', monospace",
+              fontSize: "0.75rem",
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: MID,
+              marginBottom: "1rem",
+              marginTop: "1rem",
+            }}
+          >
+            Creative Developer
+          </div>
+
+          <div
+            ref={nameRef}
+            className="font-heading"
+            style={{
+              fontSize: "clamp(5rem, 16vw, 12rem)",
+              lineHeight: 0.88,
+              letterSpacing: "-0.01em",
+              textTransform: "uppercase",
+              overflow: "hidden",
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <span style={{ display: "block", overflow: "hidden" }}>
+              AKINOLA
+            </span>
+            <span style={{ display: "block", overflow: "hidden" }}>FASIPE</span>
+            <span
+              style={{
+                display: "block",
+                color: "transparent",
+                WebkitTextStroke: `2px ${BLACK}99`,
+                overflow: "hidden",
+              }}
+            >
+              FAVOUR
+            </span>
+          </div>
+
+          <div
+            ref={descRef}
+            style={{
+              marginTop: "2rem",
+              display: "grid",
+              gridTemplateColumns: "1fr auto",
+              gap: "3rem",
+              alignItems: "flex-end",
+            }}
+          >
+            <div>
+              <p
+                style={{
+                  fontFamily: "'DM Serif Display', serif",
+                  fontStyle: "italic",
+                  fontSize: "clamp(1rem, 2vw, 1.5rem)",
+                  lineHeight: 1.4,
+                  maxWidth: 420,
+                  color: MID,
+                }}
+              >
+                Designing, Building
+                <br />
+                <em style={{ color: MID }}>and Scaling digital experinces.</em>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style={{
+            order: isMobile ? "1" : "2",
+            display: "flex",
+            flexDirection: isMobile ? "column" : "row",
+            justifyContent: "space-between",
+            minWidth: "40%",
+          }}
+        >
+          <div
+            style={{
+              order: isMobile ? "2" : "1",
+              width: "clamp(150px, 20vw, 500px)",
+              aspectRatio: "1",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: "0.85rem",
+              color: MID,
+              textAlign: "center",
+              padding: "1rem",
+            }}
+          >
+            <img
+              src="/IMG_2213_3.png"
+              alt="Portfolio"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                maskImage:
+                  "linear-gradient(to left, black 99%, transparent 100%)",
+              }}
+            />
+          </div>
+          <div
+            className="flex flex-col h-full justify-between"
+            style={{ order: isMobile ? "1" : "2" }}
+          >
+            <div
+              className="pix"
+              style={{
+                fontSize: "0.7rem",
+                letterSpacing: "0.15em",
+                color: MID,
+              }}
+            >
+              01 / PORTFOLIO
+            </div>
+            <ul
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: isMobile ? "1.5rem" : "2.5rem",
+                listStyle: "none",
+                overflow: "hidden",
+              }}
+              ref={navlinksRef}
+            >
+              {["about.tsx", "projects.tsx", "contact.tsx"].map((s) => (
+                <li key={s} style={{ textAlign: "right" }}>
+                  <a
+                    href={`#${s.replace(".tsx", "")}`}
+                    style={{
+                      fontSize: "0.8rem",
+                      letterSpacing: "0.12em",
+                      textTransform: "uppercase",
+                      textDecoration: "none",
+                      color: BLACK,
+                      transition: "opacity 0.2s",
+                      cursor: "pointer",
+                    }}
+                    onMouseEnter={(e) => {
+                      gsap.to(e.target, { opacity: 0.4, duration: 0.2 });
+                    }}
+                    onMouseLeave={(e) => {
+                      gsap.to(e.target, { opacity: 1, duration: 0.2 });
+                    }}
+                  >
+                    {s}
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div
+              style={{
+                fontFamily: "'Space Mono', monospace",
+                fontSize: "0.65rem",
+                letterSpacing: "0.15em",
+                textTransform: "uppercase",
+                color: MID,
+                animation: "bounce 2s infinite",
+                opacity: 0,
+              }}
+            >
+              Scroll Down
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Marquee />
+
+      <style>{`
+        @keyframes bounce {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-10px); }
+        }
+      `}</style>
+    </section>
+  );
+}
