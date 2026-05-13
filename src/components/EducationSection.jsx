@@ -70,7 +70,7 @@ export default function EducationSection() {
             {edu.bg}
           </div>
           <div
-            className="font-secondary"
+            className="pix"
             style={{
               fontSize: "0.65rem",
               letterSpacing: "0.2em",

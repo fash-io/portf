@@ -2,34 +2,103 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { BLACK, MID, WHITE } from "../constants";
-import Clock from "./Clock";
+import { useEffect, useState } from "react";
+import { SplitText } from "gsap/all";
+
+function LiveClock() {
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const tick = () => {
+      const t = new Date().toLocaleTimeString("en-US", {
+        timeZone: "Africa/Lagos",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      });
+      setTime(t);
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  return (
+    <div
+      style={{
+        fontFamily: "'Space Mono', monospace",
+        textAlign: "right",
+        lineHeight: 1.4,
+      }}
+    >
+      <div
+        style={{
+          fontSize: "0.6rem",
+          letterSpacing: "0.15em",
+          textTransform: "uppercase",
+          color: MID,
+        }}
+      >
+        Abuja, Nigeria
+      </div>
+      <div
+        style={{
+          fontSize: "1rem",
+          letterSpacing: "0.08em",
+          color: "#888",
+          marginTop: "0.25rem",
+          fontVariantNumeric: "tabular-nums",
+        }}
+      >
+        {time}
+      </div>
+    </div>
+  );
+}
 
 export default function ContactSection() {
   const footerRef = useRef(null);
   const containerRef = useRef(null);
-  const emailRef = useRef(null);
+  const headingRef = useRef(null);
+  const bottomRef = useRef(null);
+  const spotifyRef = useRef(null);
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
   useGSAP(() => {
-    gsap.from(containerRef.current?.querySelectorAll("[data-contact-item]"), {
-      opacity: 1,
-      y: 30,
-      duration: 0.8,
-      stagger: 0.2,
+    const split = SplitText.create(headingRef.current, { type: "chars" });
+
+    const tl = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
-        start: "top 70%",
+        start: "top 65%",
+        end: "top top",
         once: true,
       },
     });
 
-    gsap.from(containerRef.current, {
-      yPercent: -100,
+    tl.from(split.chars, {
+      yPercent: 100,
+      duration: 1,
+      stagger: 0.12,
+      ease: "power3.out",
+    }).from(spotifyRef.current, {
+      rotate: 0,
+      opacity: 0,
+      scale: 1.1,
+      duration: 1.3,
+      ease: "power3.out",
+    });
+
+    gsap.from(bottomRef.current?.children, {
+      opacity: 0,
+      y: 16,
+      duration: 0.8,
+      stagger: 0.1,
       ease: "power2.out",
       scrollTrigger: {
-        trigger: footerRef.current,
-        start: "top bottom",
-        end: "center center",
-        scrub: true,
+        trigger: containerRef.current,
+        start: "top 55%",
+        once: true,
       },
     });
   }, []);
@@ -40,112 +109,174 @@ export default function ContactSection() {
         ref={containerRef}
         id="contact"
         style={{
-          padding: "6rem 3rem",
+          height: "100%",
+          padding: "3rem",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          textAlign: "center",
-          overflow: "hidden",
+          justifyContent: "space-between",
           backgroundColor: BLACK,
-          height: "100%",
+          position: "relative",
+          overflow: "hidden",
         }}
       >
         <div
-          data-contact-item
-          className="pix"
           style={{
-            fontSize: "0.65rem",
-            letterSpacing: "0.2em",
-            textTransform: "uppercase",
-            color: MID,
-            marginBottom: "2rem",
-            zIndex: 1,
+            position: "absolute",
+            left: 0,
+            right: 0,
+            top: "50%",
+            height: "0.5px",
+            backgroundColor: "#1a1a1a",
+            pointerEvents: "none",
+          }}
+        ></div>
+
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
           }}
         >
-          05 / Get In Touch
+          <div
+            style={{
+              fontSize: "0.6rem",
+              letterSpacing: "0.2em",
+              textTransform: "uppercase",
+              color: MID,
+            }}
+            className="pix"
+          >
+            05 / Get In Touch
+          </div>
+          <LiveClock />
         </div>
 
         <div
-          data-contact-item
-          className="font-heading"
           style={{
-            fontSize: "clamp(3rem, 8vw, 9rem)",
-            lineHeight: 0.9,
-            textTransform: "uppercase",
-            marginBottom: "3rem",
-            color: WHITE,
-            zIndex: 1,
+            display: "flex",
+            justifyContent: isMobile ? "space-around" : "space-between",
+            flexDirection: isMobile ? "column" : "row",
+            flex: 1,
+            alignItems: isMobile ? "" : "center",
           }}
         >
-          LET&apos;S TALK
-        </div>
-
-        <a
-          ref={emailRef}
-          href="mailto:favourfasi46@gmail.com"
-          style={{
-            fontFamily: "'DM Serif Display', serif",
-            fontStyle: "italic",
-            fontSize: "clamp(1.2rem, 2.5vw, 2.5rem)",
-            color: "#ccc",
-            textDecoration: "none",
-            borderBottom: `1px solid #444`,
-            paddingBottom: "0.5rem",
-            display: "inline-block",
-            transition: "color 0.2s, border-color 0.2s",
-            position: "relative",
-            zIndex: 2,
-            cursor: "pointer",
-          }}
-          onMouseEnter={(e) => {
-            gsap.to(e.target, {
+          <div
+            ref={headingRef}
+            className="font-heading"
+            style={{
+              fontSize: "clamp(4rem, 9vw, 8rem)",
+              lineHeight: 0.92,
+              letterSpacing: "-0.02em",
               color: WHITE,
-              borderColor: WHITE,
-              duration: 0.2,
-            });
-          }}
-          onMouseLeave={(e) => {
-            gsap.to(e.target, {
-              color: "#ccc",
-              borderColor: "#444",
-              duration: 0.2,
-            });
-          }}
-          data-contact-item
-        >
-          favourfasi46@gmail.com
-        </a>
+            }}
+          >
+            <div style={{ overflow: "hidden" }}>Let's</div>
+            <h1
+              style={{
+                color: "transparent",
+                WebkitTextStroke: "1.5px rgba(255,255,255,0.35)",
+                fontStyle: "italic",
+                overflow: "hidden",
+              }}
+            >
+              make
+            </h1>
+            <div style={{ overflow: "hidden" }}>something.</div>
+          </div>
+
+          <iframe
+            ref={spotifyRef}
+            style={{
+              borderRadius: "12px",
+              aspectRatio: "auto",
+              rotate: "12deg",
+            }}
+            src="https://open.spotify.com/embed/album/07iqzVICrgPFOpXem6MEpU?utm_source=generator"
+            height="352"
+            frameBorder="0"
+            allowFullScreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
 
         <div
+          ref={bottomRef}
           style={{
-            position: "absolute",
-            top: "-50%",
-            right: "-10%",
-            width: "600px",
-            height: "600px",
-            borderRadius: "50%",
-            backgroundColor: "rgba(255,255,255,0.05)",
-            pointerEvents: "none",
-            zIndex: 1,
+            display: "flex",
+            gap: "1rem",
+            alignItems: "flex-end",
+            borderTop: "0.5px solid #1f1f1f",
+            paddingTop: "1.5rem",
           }}
-        />
-        <div
-          style={{
-            position: "absolute",
-            bottom: "-30%",
-            left: "-5%",
-            width: "400px",
-            height: "400px",
-            borderRadius: "50%",
-            backgroundColor: "rgba(255,255,255,0.03)",
-            pointerEvents: "none",
-            zIndex: 1,
-          }}
-        />
-        <div className="mt-5">
-          <Clock />
+        >
+          <a
+            href="mailto:favourfasi46@gmail.com"
+            style={{
+              fontFamily: "'DM Serif Display', serif",
+              fontStyle: "italic",
+              fontSize: "clamp(1rem, 2vw, 1.6rem)",
+              color: "#aaa",
+              textDecoration: "none",
+              borderBottom: "0.5px solid #444",
+              paddingBottom: "0.25rem",
+              transition: "color 0.2s, border-color 0.2s",
+            }}
+            onMouseEnter={(e) =>
+              gsap.to(e.currentTarget, {
+                color: WHITE,
+                borderColor: WHITE,
+                duration: 0.2,
+              })
+            }
+            onMouseLeave={(e) =>
+              gsap.to(e.currentTarget, {
+                color: "#aaa",
+                borderColor: "#444",
+                duration: 0.2,
+              })
+            }
+          >
+            favourfasi46@gmail.com
+          </a>
+          <a
+            href="https://wa.me/23409073165770?text="
+            style={{
+              fontFamily: "'DM Serif Display', serif",
+              fontStyle: "italic",
+              fontSize: "clamp(1rem, 2vw, 1.6rem)",
+              color: "#aaa",
+              textDecoration: "none",
+              borderBottom: "0.5px solid #444",
+              paddingBottom: "0.25rem",
+              transition: "color 0.2s, border-color 0.2s",
+            }}
+            onMouseEnter={(e) =>
+              gsap.to(e.currentTarget, {
+                color: WHITE,
+                borderColor: WHITE,
+                duration: 0.2,
+              })
+            }
+            onMouseLeave={(e) =>
+              gsap.to(e.currentTarget, {
+                color: "#aaa",
+                borderColor: "#444",
+                duration: 0.2,
+              })
+            }
+          >
+            09073165770
+          </a>
         </div>
+
+        <style>{`
+          @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+          }
+        `}</style>
       </section>
     </div>
   );
