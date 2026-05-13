@@ -7,7 +7,7 @@ import { SplitText } from "gsap/all";
 
 const navLinks = ["about.tsx", "projects.tsx", "contact.tsx"];
 
-export default function HeroSection() {
+export default function HeroSection({ onReadyRegister }) {
   const containerRef = useRef(null);
   const nameRef = useRef(null);
   const textRef = useRef(null);
@@ -30,7 +30,7 @@ export default function HeroSection() {
   useGSAP(() => {
     if (!containerRef.current) return;
 
-    const tl = gsap.timeline();
+    const tl = gsap.timeline({ paused: true });
     const titleSplit = SplitText.create(nameRef.current, { type: "chars" });
 
     tl.from(
@@ -69,6 +69,8 @@ export default function HeroSection() {
         },
         0.4,
       );
+
+    onReadyRegister?.(() => tl.play());
 
     gsap.to(nameRef.current, {
       y: 50,
