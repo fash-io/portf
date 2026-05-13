@@ -11,6 +11,8 @@ export default function HeroSection() {
   const textRef = useRef(null);
   const descRef = useRef(null);
   const navlinksRef = useRef(null);
+  const imageRef = useRef(null);
+
   const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
   useGSAP(() => {
@@ -38,6 +40,11 @@ export default function HeroSection() {
         descRef.current,
         { opacity: 0, x: 30, duration: 0.8, ease: "power2.out" },
         0.4,
+      )
+      .from(
+        imageRef.current,
+        { opacity: 0, scale: 1.1, duration: 1.2, ease: "power3.out" },
+        0.3,
       )
       .from(
         navlinksRef.current?.querySelectorAll("li"),
@@ -129,7 +136,7 @@ export default function HeroSection() {
             ref={nameRef}
             className="font-heading"
             style={{
-              fontSize: "clamp(5rem, 16vw, 12rem)",
+              fontSize: "clamp(4rem, 20vw, 11rem)",
               lineHeight: 0.88,
               letterSpacing: "-0.01em",
               textTransform: "uppercase",
@@ -193,6 +200,7 @@ export default function HeroSection() {
           }}
         >
           <div
+            ref={imageRef}
             style={{
               order: isMobile ? "2" : "1",
               width: "clamp(150px, 20vw, 500px)",

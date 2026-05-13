@@ -135,7 +135,7 @@ export default function Clock() {
   const d2 = Math.floor(mn / 10);
   const d3 = mn % 10;
 
-  const cellSize = 40;
+  const cellSize = isMobile ? 30 : 40;
   return (
     <div
       ref={containerRef}

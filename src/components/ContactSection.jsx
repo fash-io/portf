@@ -35,7 +35,7 @@ export default function ContactSection() {
   }, []);
 
   return (
-    <div ref={footerRef} style={{ height: "100vh", backgroundColor: "red" }}>
+    <div ref={footerRef} style={{ height: "100vh" }}>
       <section
         ref={containerRef}
         id="contact"
