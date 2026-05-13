@@ -89,36 +89,52 @@ export default function AboutSection() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-end",
+          gap: "2rem",
         }}
       >
         <p
           style={{
             fontFamily: "'DM Serif Display', serif",
             fontSize: "clamp(1.1rem, 1.8vw, 1.6rem)",
-            lineHeight: 1.6,
-            marginBottom: "3rem",
+            lineHeight: 1.7,
             color: "#2a2a2a",
+            maxWidth: "65ch",
           }}
         >
-          I'm a Computer Science graduate with a sharp eye for clean systems and
-          functional design. Trained rigorously — both academically and
-          professionally — I bring a{" "}
-          <em style={{ color: MID }}>methodical, results-first</em> approach to
-          every project I touch.
+          I design and build digital experiences that feel clean, intentional,
+          and alive — from polished interfaces to the systems powering them
+          underneath.
         </p>
+
         <p
           style={{
             fontFamily: "'DM Serif Display', serif",
             fontSize: "clamp(1.1rem, 1.8vw, 1.6rem)",
-            lineHeight: 1.6,
+            lineHeight: 1.7,
             color: "#2a2a2a",
+            maxWidth: "65ch",
           }}
         >
-          Whether it's architecting a backend system or thinking through a
-          user-facing product, I care about work that is{" "}
+          My work sits between{" "}
           <em style={{ color: MID }}>
-            precise, purposeful, and built to last.
+            frontend engineering, visual design, branding, and product thinking
           </em>
+          . I care deeply about motion, structure, usability, and crafting
+          experiences that people actually remember.
+        </p>
+
+        <p
+          style={{
+            fontFamily: "'DM Serif Display', serif",
+            fontSize: "clamp(1.1rem, 1.8vw, 1.6rem)",
+            lineHeight: 1.7,
+            color: "#2a2a2a",
+            maxWidth: "65ch",
+          }}
+        >
+          Whether I’m building a backend architecture, designing a brand system,
+          or experimenting with interaction design, I approach every project
+          with curiosity, precision, and a strong attention to detail.
         </p>
       </div>
     </section>

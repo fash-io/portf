@@ -23,6 +23,42 @@ export default function ProjectsSection() {
       });
   }, []);
 
+  const handleEnter = (e) => {
+    const card = e.currentTarget;
+    gsap.killTweensOf(card); // ✅ prevent animation queue buildup
+    gsap.killTweensOf(card.querySelector("[data-arrow]"));
+
+    gsap.to(card, {
+      backgroundColor: "#f0ede6",
+      duration: 0.25,
+      ease: "power2.out",
+    });
+    gsap.to(card.querySelector("[data-arrow]"), {
+      opacity: 1,
+      x: 0,
+      duration: 0.25,
+      ease: "power2.out",
+    });
+  };
+
+  const handleLeave = (e) => {
+    const card = e.currentTarget;
+    gsap.killTweensOf(card); // ✅ kill before reversing
+    gsap.killTweensOf(card.querySelector("[data-arrow]"));
+
+    gsap.to(card, {
+      backgroundColor: "transparent",
+      duration: 0.25,
+      ease: "power2.out",
+    });
+    gsap.to(card.querySelector("[data-arrow]"), {
+      opacity: 0,
+      x: -10,
+      duration: 0.25,
+      ease: "power2.out",
+    });
+  };
+
   return (
     <div>
       <div
@@ -55,15 +91,13 @@ export default function ProjectsSection() {
           SELECTED
           <br />
           <span
-            style={{
-              color: "transparent",
-              WebkitTextStroke: `1.5px ${WHITE}`,
-            }}
+            style={{ color: "transparent", WebkitTextStroke: `1.5px ${WHITE}` }}
           >
             WORK.
           </span>
         </div>
       </div>
+
       <div ref={containerRef}>
         {projects.map((p) => (
           <div
@@ -72,51 +106,18 @@ export default function ProjectsSection() {
             className="project"
             style={{
               display: "grid",
-              gridTemplateColumns: "80px 1fr auto",
+              gridTemplateColumns: isMobile ? "10px auto " : "80px 1fr auto",
               alignItems: "start",
-              gap: isMobile ? "0rem" : "5rem",
+              gap: "5rem",
               padding: "4rem 3rem",
               borderBottom: `1px solid ${BLACK}`,
               position: "relative",
               overflow: "hidden",
-              transition: "background 0.3s",
               cursor: "default",
             }}
-            onMouseEnter={(e) => {
-              gsap.to(e.currentTarget, {
-                backgroundColor: "#f0ede6",
-                duration: 0.3,
-              });
-              gsap.to(e.currentTarget?.querySelector("[data-arrow]"), {
-                opacity: 1,
-                x: 0,
-                duration: 0.3,
-              });
-            }}
-            onMouseLeave={(e) => {
-              gsap.to(e.currentTarget, {
-                backgroundColor: "transparent",
-                duration: 0.3,
-              });
-              gsap.to(e.currentTarget?.querySelector("[data-arrow]"), {
-                opacity: 0,
-                x: -10,
-                duration: 0.3,
-              });
-            }}
+            onMouseEnter={handleEnter}
+            onMouseLeave={handleLeave}
           >
-            <div
-              style={{
-                position: "absolute",
-                left: 0,
-                bottom: 0,
-                width: "0%",
-                height: "2px",
-                background: BLACK,
-                pointerEvents: "none",
-              }}
-            />
-
             <div
               style={{
                 fontFamily: "'Space Mono', monospace",
@@ -175,6 +176,7 @@ export default function ProjectsSection() {
               </div>
             </div>
 
+            {/* ✅ No inline transform — let GSAP set the initial state */}
             <div
               data-arrow
               style={{
@@ -182,7 +184,6 @@ export default function ProjectsSection() {
                 fontSize: "3rem",
                 paddingTop: "0.5rem",
                 opacity: 0,
-                transform: "translateX(-10px)",
               }}
             >
               →
