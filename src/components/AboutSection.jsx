@@ -85,7 +85,7 @@ export default function AboutSection() {
       <div
         ref={contentRef}
         style={{
-          padding: "6rem 3rem",
+          padding: isMobile ? "3rem 3rem 6rem" : "6rem 3rem",
           display: "flex",
           flexDirection: "column",
           justifyContent: "flex-end",

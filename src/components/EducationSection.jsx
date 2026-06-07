@@ -5,6 +5,7 @@ import { BLACK, educationData, MID, WHITE_HOVER } from "../constants";
 
 export default function EducationSection() {
   const containerRef = useRef(null);
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
   useGSAP(() => {
     gsap.from(containerRef.current?.querySelectorAll("[data-education-card]"), {
@@ -14,104 +15,112 @@ export default function EducationSection() {
       stagger: 0.2,
       scrollTrigger: {
         trigger: containerRef.current,
-        start: "top 70%",
+        start: "top 60%",
         once: true,
       },
     });
   }, []);
 
   return (
-    <div
-      ref={containerRef}
-      style={{
-        borderBottom: `1px solid ${BLACK}`,
-      }}
-      className="grid grid-cols-2"
-    >
-      {educationData.map((edu, i) => (
-        <div
-          key={i}
-          data-education-card
-          style={{
-            padding: "4rem 3rem",
-            borderRight: i === 0 ? `1px solid ${BLACK}` : "none",
-            position: "relative",
-            overflow: "hidden",
-            transition: "background 0.3s ease",
-          }}
-          onMouseEnter={(e) => {
-            gsap.to(e.currentTarget, {
-              backgroundColor: WHITE_HOVER,
-              duration: 0.3,
-            });
-          }}
-          onMouseLeave={(e) => {
-            gsap.to(e.currentTarget, {
-              backgroundColor: "transparent",
-              duration: 0.3,
-            });
-          }}
-        >
+    <section>
+      <div
+        ref={containerRef}
+        style={{
+          borderBottom: `1px solid ${BLACK}`,
+        }}
+        className="grid grid-cols-2 md:grid-cols-3"
+      >
+        {educationData.map((edu, i) => (
           <div
+            key={i}
+            data-education-card
             style={{
-              position: "absolute",
-              bottom: "-1rem",
-              left: "-0.5rem",
-              fontFamily: "'Bebas Neue', sans-serif",
-              fontSize: "clamp(4rem, 9vw, 10rem)",
-              color: "transparent",
-              WebkitTextStroke: "1px #ddd",
-              pointerEvents: "none",
-              whiteSpace: "nowrap",
-              lineHeight: 1,
-              opacity: 0.5,
+              padding: "6rem 3rem",
+              // minHeight: "18rem",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "space-between",
+              borderColor: BLACK,
+              borderRight: i !== 2 ? `1px solid ${BLACK}` : "none",
+              position: "relative",
+              overflow: "hidden",
+              transition: "background 0.3s ease",
+            }}
+            className={i === 2 && isMobile ? "col-span-2 border-t" : ""}
+            onMouseEnter={(e) => {
+              gsap.to(e.currentTarget, {
+                backgroundColor: WHITE_HOVER,
+                duration: 0.3,
+              });
+            }}
+            onMouseLeave={(e) => {
+              gsap.to(e.currentTarget, {
+                backgroundColor: "transparent",
+                duration: 0.3,
+              });
             }}
           >
-            {edu.bg}
+            <div
+              style={{
+                position: "absolute",
+                bottom: "-1rem",
+                left: "-0.5rem",
+                fontFamily: "'Bebas Neue', sans-serif",
+                fontSize: "clamp(8rem, 16vw, 18rem)",
+                color: "transparent",
+                WebkitTextStroke: "1px #ddd",
+                pointerEvents: "none",
+                whiteSpace: "nowrap",
+                lineHeight: 1,
+                opacity: 0.5,
+              }}
+            >
+              {edu.bg}
+            </div>
+            <div
+              className="pix"
+              style={{
+                fontSize: "0.65rem",
+                letterSpacing: "0.2em",
+                color: MID,
+                marginBottom: "1.5rem",
+                textTransform: "uppercase",
+              }}
+            >
+              {edu.label}
+            </div>
+            <div
+              style={{
+                fontFamily: "'Bebas Neue', sans-serif",
+                fontSize: "clamp(2rem, 4vw, 4.5rem)",
+                lineHeight: 0.95,
+                textTransform: "uppercase",
+                marginBottom: "1rem",
+              }}
+            >
+              {edu.name.split("\n").map((l, j) => (
+                <span key={j} style={{ display: "block" }}>
+                  {l}
+                </span>
+              ))}
+            </div>
+            <div
+              style={{
+                fontFamily: "'Space Mono', monospace",
+                fontSize: "0.75rem",
+                lineHeight: 1.6,
+                color: MID,
+              }}
+            >
+              {edu.detail.map((d, j) => (
+                <span key={j} style={{ display: "block" }}>
+                  {d}
+                </span>
+              ))}
+            </div>
           </div>
-          <div
-            className="pix"
-            style={{
-              fontSize: "0.65rem",
-              letterSpacing: "0.2em",
-              color: MID,
-              marginBottom: "1.5rem",
-              textTransform: "uppercase",
-            }}
-          >
-            {edu.label}
-          </div>
-          <div
-            style={{
-              fontFamily: "'Bebas Neue', sans-serif",
-              fontSize: "clamp(2rem, 4vw, 4.5rem)",
-              lineHeight: 0.95,
-              textTransform: "uppercase",
-              marginBottom: "1rem",
-            }}
-          >
-            {edu.name.split("\n").map((l, j) => (
-              <span key={j} style={{ display: "block" }}>
-                {l}
-              </span>
-            ))}
-          </div>
-          <div
-            style={{
-              fontFamily: "'Space Mono', monospace",
-              fontSize: "0.75rem",
-              lineHeight: 1.6,
-              color: MID,
-            }}
-          >
-            {edu.detail.map((d, j) => (
-              <span key={j} style={{ display: "block" }}>
-                {d}
-              </span>
-            ))}
-          </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+    </section>
   );
 }

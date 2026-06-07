@@ -20,9 +20,8 @@ export default function ContactSection() {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
-        start: "top 65%",
+        start: "top 45%",
         end: "top top",
-        once: true,
       },
     });
 
@@ -32,11 +31,16 @@ export default function ContactSection() {
       stagger: 0.12,
       ease: "power3.out",
     })
-      .from(dockRef.current.querySelectorAll("li"), {
-        yPercent: -1000,
+      .from(dockRef.current.querySelectorAll("a"), {
+        yPercent: 100,
         opacity: 0,
         ease: "power3.out",
         stagger: 0.2,
+        onComplete: () => {
+          dockRef.current.querySelectorAll("li").forEach((ref) => {
+            ref.style.overflow = "";
+          });
+        },
       })
       .from(
         spotifyRef.current,
@@ -62,65 +66,10 @@ export default function ContactSection() {
         once: true,
       },
     });
-
-    let dock = dockRef.current;
-    let icons = dock.querySelectorAll("li");
-    let firstIcon = icons[0];
-
-    let min = 48;
-    let max = 120;
-    let bound = min * Math.PI;
-
-    gsap.set(icons, {
-      transformOrigin: "50% 120%",
-      height: 40,
-    });
-
-    gsap.set(dock, {
-      position: "relative",
-      height: 60,
-    });
-
-    dock.addEventListener("mousemove", (event) => {
-      let offset = dock.getBoundingClientRect().left + firstIcon.offsetLeft;
-      updateIcons(event.clientX - offset);
-    });
-
-    dock.addEventListener("mouseleave", () => {
-      gsap.to(icons, {
-        duration: 0.3,
-        scale: 1,
-        x: 0,
-      });
-    });
-
-    function updateIcons(pointer) {
-      for (let i = 0; i < icons.length; i++) {
-        let icon = icons[i];
-        let distance = i * min + min / 2 - pointer;
-        // eslint-disable-next-line no-useless-assignment
-        let x = 0;
-        let scale = 1;
-
-        if (-bound < distance && distance < bound) {
-          let rad = (distance / min) * 0.5;
-          scale = 1 + (max / min - 1) * Math.cos(rad);
-          x = 2 * (max - min) * Math.sin(rad);
-        } else {
-          x = (-bound < distance ? 2 : -2) * (max - min);
-        }
-
-        gsap.to(icon, {
-          duration: 0.3,
-          x: x,
-          scale: scale,
-        });
-      }
-    }
   }, []);
 
   return (
-    <div ref={footerRef} style={{ height: "100vh" }}>
+    <div ref={footerRef} style={{ height: "100dvh" }}>
       <section
         ref={containerRef}
         id="contact"
@@ -133,6 +82,7 @@ export default function ContactSection() {
           backgroundColor: BLACK,
           position: "relative",
           overflow: "hidden",
+          zIndex: 200,
         }}
       >
         <div
@@ -183,25 +133,24 @@ export default function ContactSection() {
             className="font-heading"
             style={{
               fontSize: "clamp(3.5rem, 7vw, 8rem)",
-              lineHeight: 0.92,
+              lineHeight: 1.5,
               letterSpacing: "-0.02em",
               color: WHITE,
             }}
           >
-            <div style={{ overflow: "hidden" }}>Let's</div>
+            <div style={{ overflow: "hidden", lineHeight: 0.92 }}>Let's</div>
             <h1
               style={{
                 color: "transparent",
                 WebkitTextStroke: "1.5px rgba(255,255,255,0.35)",
                 fontStyle: "italic",
                 overflow: "hidden",
+                lineHeight: 0.92,
               }}
             >
               make
             </h1>
-            <div style={{ overflow: "hidden " }} className="line-clamp-1">
-              something.
-            </div>
+            <div style={{ overflow: "hidden " }}>something.</div>
           </div>
 
           <iframe
@@ -273,27 +222,44 @@ export default function ContactSection() {
                 display: "inline-flex",
                 justifyContent: "center",
                 alignItems: "flex-end",
-                height: 40,
                 listStyle: "none",
+                gap: "1rem",
               }}
             >
               {socialLinks.map(({ image, link }) => (
-                <li
+                <a
                   key={link}
-                  style={{ width: 40, height: 40, margin: "0 4px" }}
+                  style={{
+                    width: 40,
+                    height: 40,
+                    overflow: "hidden",
+                  }}
+                  onMouseEnter={(e) => {
+                    gsap.to(e.currentTarget, {
+                      y: -15,
+                      scale: 1.5,
+                      ease: "power2.out",
+                    });
+                  }}
+                  onMouseLeave={(e) => {
+                    gsap.to(e.currentTarget, {
+                      y: 0,
+                      scale: 1,
+                      ease: "power2.out",
+                    });
+                  }}
+                  href={link}
                 >
-                  <a style={{ display: "block", height: "100%" }} href={link}>
-                    <img
-                      style={{
-                        display: "block",
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "contain",
-                      }}
-                      src={image}
-                    />
-                  </a>
-                </li>
+                  <img
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "contain",
+                    }}
+                    src={image}
+                  />
+                </a>
               ))}
             </ul>
           </div>

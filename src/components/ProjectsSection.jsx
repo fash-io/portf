@@ -1,196 +1,360 @@
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
+import {
+  BLACK,
+  WHITE,
+  MID,
+  projects,
+  ACCENT,
+  WHITE_HOVER,
+  BLACK_HOVER,
+  BORDER,
+} from "../constants";
 import { useGSAP } from "@gsap/react";
-import { BLACK, MID, projects, WHITE, WHITE_HOVER } from "../constants";
+
+function useIsMobile(breakpoint = 768) {
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== "undefined" && window.innerWidth < breakpoint,
+  );
+  useEffect(() => {
+    const handler = () => setIsMobile(window.innerWidth < breakpoint);
+    window.addEventListener("resize", handler);
+    return () => window.removeEventListener("resize", handler);
+  }, [breakpoint]);
+  return isMobile;
+}
 
 export default function ProjectsSection() {
-  const containerRef = useRef(null);
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+  const [active, setActive] = useState(0);
+  const isMobile = useIsMobile();
+
+  const screenRef = useRef(null);
+  const desktopRef = useRef(null);
+  const phoneWrapRef = useRef(null);
+  const prevHasMobileRef = useRef(!!projects[0]?.mobile_image);
+
+  const hasMobileImage = !!projects[active]?.mobile_image;
 
   useGSAP(() => {
-    gsap.utils
-      .toArray(containerRef.current.querySelectorAll(".project"))
-      .forEach((ref) => {
-        gsap.from(ref, {
-          opacity: 0,
-          xPercent: -10,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: ref,
-            start: "top 70%",
-          },
-        });
-      });
-  }, []);
+    const prevHad = prevHasMobileRef.current;
+    const nowHas = hasMobileImage;
+    prevHasMobileRef.current = nowHas;
 
-  const handleEnter = (e) => {
-    const card = e.currentTarget;
-    gsap.killTweensOf(card);
-    gsap.killTweensOf(card.querySelector("[data-arrow]"));
+    const tl = gsap.timeline();
 
-    gsap.to(card, {
-      backgroundColor: WHITE_HOVER,
-      duration: 0.25,
-      ease: "power2.out",
+    gsap.set(desktopRef.current, {
+      transform: isMobile
+        ? "perspective(900px) rotateY(-10deg) rotateX(2deg)"
+        : "perspective(1400px) rotateY(-28deg) rotateX(-2deg)",
     });
-    gsap.to(card.querySelector("[data-arrow]"), {
-      opacity: 1,
-      x: 0,
-      duration: 0.25,
-      ease: "power2.out",
-    });
-  };
 
-  const handleLeave = (e) => {
-    const card = e.currentTarget;
-    gsap.killTweensOf(card);
-    gsap.killTweensOf(card.querySelector("[data-arrow]"));
+    tl.fromTo(
+      screenRef.current,
+      { opacity: 0, scale: 1.05, y: isMobile ? 20 : 0 },
+      { opacity: 1, scale: 1, y: 0, duration: 0.65, ease: "power3.out" },
+      0,
+    );
 
-    gsap.to(card, {
-      backgroundColor: "transparent",
-      duration: 0.25,
-      ease: "power2.out",
-    });
-    gsap.to(card.querySelector("[data-arrow]"), {
-      opacity: 0,
-      x: -10,
-      duration: 0.25,
-      ease: "power2.out",
-    });
-  };
+    if (phoneWrapRef.current) {
+      if (!nowHas && prevHad) {
+        tl.to(
+          phoneWrapRef.current,
+          { opacity: 0, scale: 0.8, x: 30, duration: 0.3, ease: "power2.in" },
+          0,
+        );
+      } else if (nowHas && !prevHad) {
+        tl.fromTo(
+          phoneWrapRef.current,
+          { opacity: 0, scale: 0.82, x: 30 },
+          { opacity: 1, scale: 1, x: 0, duration: 0.42, ease: "power3.out" },
+          0.22,
+        );
+      } else if (nowHas) {
+        tl.fromTo(
+          phoneWrapRef.current,
+          { opacity: 0, scale: 1.04 },
+          { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" },
+          0.06,
+        );
+      }
+    }
+  }, [active, isMobile]);
 
   return (
-    <div>
+    <section
+      id="projects"
+      style={{
+        fontFamily: "'Bebas Neue', sans-serif",
+        minHeight: "100vh",
+        color: BLACK,
+        overflow: "hidden",
+        borderBottom: "1px solid",
+        borderColor: BLACK,
+      }}
+    >
       <div
-        id="projects"
-        style={{ padding: "5rem 3rem 0", backgroundColor: BLACK }}
+        style={{
+          padding: isMobile ? "4rem 1.5rem 3rem" : "5rem 3rem 4rem",
+          borderBottom: `1px solid ${BLACK}`,
+        }}
       >
         <div
           className="pix"
           style={{
             fontSize: "0.65rem",
-            letterSpacing: "0.2em",
+            letterSpacing: "0.22em",
             textTransform: "uppercase",
             color: MID,
-            marginBottom: "4rem",
+            marginBottom: "1.2rem",
           }}
         >
-          02 / Projects.tsx
+          03 / Projects
         </div>
-        <div
-          className="font-heading"
+        <h1
           style={{
-            fontSize: "clamp(4rem, 12vw, 14rem)",
-            lineHeight: 0.88,
+            fontSize: isMobile
+              ? "clamp(3.5rem, 14vw, 6rem)"
+              : "clamp(4rem, 9vw, 8rem)",
+            lineHeight: 0.9,
             textTransform: "uppercase",
-            borderBottom: `1px solid ${BLACK}`,
-            paddingBottom: "2rem",
-            color: WHITE,
+            fontWeight: 400,
+            color: BLACK,
+            margin: 0,
           }}
         >
           SELECTED
           <br />
           <span
-            style={{ color: "transparent", WebkitTextStroke: `1.5px ${WHITE}` }}
+            style={{ color: "transparent", WebkitTextStroke: `1.5px ${BLACK}` }}
           >
             WORK.
           </span>
-        </div>
+        </h1>
       </div>
 
-      <div ref={containerRef}>
-        {projects.map((p) => (
+      <div
+        style={{
+          display: "flex",
+          flexDirection: isMobile ? "column" : "row",
+          minHeight: isMobile ? "auto" : "calc(100vh - 14rem)",
+        }}
+      >
+        <div
+          style={{
+            order: isMobile ? 0 : 1,
+            position: "relative",
+            width: isMobile ? "100%" : "50%",
+            flexShrink: 0,
+            padding: isMobile ? "3rem 1.5rem 5rem" : "0",
+            display: "flex",
+            alignItems: isMobile ? "flex-start" : "center",
+            justifyContent: "center",
+          }}
+        >
+          {/* Inner wrapper — expands when phone absent on desktop */}
           <div
-            key={p.num}
-            data-project
-            className="project"
             style={{
-              display: "grid",
-              gridTemplateColumns: isMobile ? "10px auto " : "80px 1fr auto",
-              alignItems: "start",
-              gap: "5rem",
-              padding: "4rem 3rem",
-              borderBottom: `1px solid ${BLACK}`,
               position: "relative",
-              overflow: "hidden",
-              cursor: "default",
+              width: isMobile ? "100%" : "78%",
+              maxWidth: isMobile ? "none" : hasMobileImage ? "480px" : "560px",
+              transition: "max-width 0.55s cubic-bezier(0.4,0,0.2,1)",
             }}
-            onMouseEnter={handleEnter}
-            onMouseLeave={handleLeave}
           >
             <div
+              ref={desktopRef}
               style={{
-                fontFamily: "'Space Mono', monospace",
-                fontSize: "0.7rem",
-                letterSpacing: "0.1em",
-                color: MID,
-                paddingTop: "0.5rem",
+                borderRadius: isMobile ? "12px" : "14px",
+                border: `${isMobile ? 7 : 9}px solid #1a1a1a`,
+                outline: "1px solid #2e2e2e",
+                aspectRatio: "16/10",
+                overflow: "hidden",
+                background: "#161616",
+                transformOrigin: "center",
+                boxShadow: isMobile
+                  ? "-8px 16px 50px rgba(0,0,0,.45)"
+                  : "-24px 28px 70px rgba(0,0,0,.55)",
               }}
             >
-              {p.num}
-            </div>
-
-            <div>
               <div
-                style={{
-                  fontFamily: "'Bebas Neue', sans-serif",
-                  fontSize: "clamp(2.5rem, 5vw, 6rem)",
-                  lineHeight: 0.92,
-                  textTransform: "uppercase",
-                  marginBottom: "1.5rem",
-                }}
+                ref={screenRef}
+                key={active + "-desktop"}
+                style={{ width: "100%", height: "100%" }}
               >
-                {p.title}
-              </div>
-              <p
-                style={{
-                  fontFamily: "'DM Serif Display', serif",
-                  fontSize: "clamp(0.95rem, 1.4vw, 1.15rem)",
-                  lineHeight: 1.7,
-                  color: "#3a3a3a",
-                  maxWidth: 520,
-                  marginBottom: "1.5rem",
-                }}
-              >
-                {p.desc}
-              </p>
-              <div
-                style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap" }}
-              >
-                {p.tags.map((t) => (
-                  <span
-                    key={t}
+                {projects[active].desktop_image ? (
+                  <img
+                    src={projects[active].desktop_image}
+                    alt=""
                     style={{
-                      fontFamily: "'Space Mono', monospace",
-                      fontSize: "0.6rem",
-                      letterSpacing: "0.15em",
-                      textTransform: "uppercase",
-                      padding: "0.35rem 0.8rem",
-                      border: `1px solid ${BLACK}`,
-                      color: BLACK,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      display: "block",
+                    }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      background: "#181818",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: WHITE,
+                      opacity: 0.12,
+                      fontSize: "2rem",
                     }}
                   >
-                    {t}
-                  </span>
-                ))}
+                    ◼
+                  </div>
+                )}
               </div>
             </div>
 
-            {/* ✅ No inline transform — let GSAP set the initial state */}
+            {/* Phone mockup — always in DOM, GSAP animates in/out */}
             <div
-              data-arrow
+              ref={phoneWrapRef}
               style={{
-                fontFamily: "'Bebas Neue', sans-serif",
-                fontSize: "3rem",
-                paddingTop: "0.5rem",
-                opacity: 0,
+                position: "absolute",
+                left: isMobile ? "0" : "-2rem",
+                bottom: isMobile ? "-2.5rem" : "-1rem",
+                width: isMobile ? "26%" : "28%",
+                aspectRatio: "9/19",
+                borderRadius: isMobile ? "18px" : "22px",
+                border: "6px solid #1a1a1a",
+                outline: "1px solid #2e2e2e",
+                overflow: "hidden",
+                background: "#161616",
+                boxShadow: "-8px 16px 42px rgba(0,0,0,.55)",
+                opacity: hasMobileImage ? 1 : 0,
+                pointerEvents: "none",
               }}
             >
-              →
+              <div
+                key={active + "-phone"}
+                style={{ width: "100%", height: "100%" }}
+              >
+                {projects[active].mobile_image ? (
+                  <img
+                    src={projects[active].mobile_image}
+                    alt=""
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      display: "block",
+                    }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      background: "#181818",
+                    }}
+                  />
+                )}
+              </div>
             </div>
           </div>
-        ))}
+        </div>
+
+        {/* Project list panel */}
+        <div
+          style={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            borderRight: isMobile ? "none" : `1px solid ${BLACK}`,
+            borderTop: isMobile ? `1px solid ${BLACK}` : "none",
+          }}
+        >
+          {projects.map((p, i) => {
+            const isActive = active === i;
+            return (
+              <div
+                key={p.title}
+                onClick={() => setActive(i)}
+                onMouseEnter={() => !isMobile && setActive(i)}
+                style={{
+                  flex: isMobile ? "none" : 1,
+                  padding: isMobile ? "1.6rem 1.5rem" : "0 2.5rem",
+                  borderBottom:
+                    i + 1 === projects.length ? "none" : `1px solid ${BORDER}`,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  position: "relative",
+                  overflow: "hidden",
+                  background: isActive ? WHITE_HOVER : "transparent",
+                  transition: "background 0.25s ease",
+                  minHeight: isMobile ? "auto" : "0",
+                }}
+              >
+                {/* Active accent bar */}
+                <div
+                  style={{
+                    position: "absolute",
+                    left: 0,
+                    top: 0,
+                    bottom: 0,
+                    width: "3px",
+                    background: ACCENT,
+                    transform: isActive ? "scaleY(1)" : "scaleY(0)",
+                    transformOrigin: "bottom",
+                    transition: "transform 0.25s ease",
+                  }}
+                />
+
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "baseline",
+                    gap: "1rem",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: "0.65rem",
+                      fontFamily: "monospace",
+                      color: MID,
+                      letterSpacing: "0.1em",
+                    }}
+                  >
+                    {p.num}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: isMobile
+                        ? "clamp(1.6rem, 6vw, 2.4rem)"
+                        : "clamp(1.5rem, 2.2vw, 3rem)",
+                      textTransform: "uppercase",
+                      color: isActive ? BLACK_HOVER : BLACK,
+                      letterSpacing: "0.02em",
+                      lineHeight: 1,
+                      transition: "color 0.2s ease",
+                    }}
+                  >
+                    {p.title}
+                  </span>
+                </div>
+
+                <span
+                  style={{
+                    fontSize: "1rem",
+                    color: ACCENT,
+                    opacity: isActive ? 1 : 0,
+                    transform: isActive ? "translateX(0)" : "translateX(-6px)",
+                    transition: "opacity 0.2s ease, transform 0.2s ease",
+                  }}
+                >
+                  ↗
+                </span>
+              </div>
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

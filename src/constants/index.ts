@@ -4,35 +4,42 @@
 export const BLACK = "#0a0a0a";
 export const WHITE = "#f5f3ee";
 export const WHITE_HOVER = "#f0ede6";
-export const BLACK_HOVER = "#0b0b0b";
+export const BLACK_HOVER = "#1f1f1f";
 export const MID = "#888";
 export const MIDLIGHT = "#aaa";
 export const BORDER = "#ddd";
+export const ACCENT = "#6f6f6f";
+export const ACCENT2 = "#fdcf06";
 
 export const skills = [
   {
     name: "Frontend Development",
     sub: "Building responsive interfaces with React, Next.js, and modern UI systems",
+    icons: [0, 1, 2, 3, 4]
   },
   {
     name: "Backend Engineering",
     sub: "Designing scalable APIs, authentication systems, and backend architecture",
+    icons: [2, 7, 13, 14]
   },
   {
     name: "UI/UX & Visual Design",
     sub: "Interface design, branding, layouts, typography, and user-centered design thinking",
+    icons: [5, 6, 12]
   },
+  // {
+  //   name: "Graphic & Brand Design",
+  //   sub: "Logo design, poster design, visual identity systems, and creative direction",
+  // },
   {
-    name: "Graphic & Brand Design",
-    sub: "Logo design, poster design, visual identity systems, and creative direction",
-  },
-  {
-    name: "System Design & Product Architecture",
+    name: "Creative Problem Solving",
     sub: "Structuring scalable applications, APIs, workflows, and technical systems",
+    icons: [2, 7, 8, 10, 14,]
   },
   {
     name: "Creative Problem Solving",
     sub: "Combining design, engineering, and product thinking to build practical solutions",
+    icons: [15, 16, 11, 9]
   },
 ];
 
@@ -43,14 +50,35 @@ export const educationData = [
     name: "Babcock\nUniversity",
     detail: ["B.Sc. Computer Science", "Ilishan-Remo, Ogun State", "Nigeria"],
   },
+  // {
+  //   bg: "CERT",
+  //   label: "Training",
+  //   name: "Aptech\nTraining",
+  //   detail: [
+  //     "Professional Technical Training",
+  //     "Software Development Track",
+  //     "Nigeria",
+  //   ],
+  // },
   {
-    bg: "CERT",
-    label: "Training",
-    name: "Aptect\nTraining",
+    bg: "LAB",
+    label: "Experience",
+    name: "ABU Tech\nInstructor",
     detail: [
-      "Professional Technical Training",
-      "Software Development Track",
-      "Nigeria",
+      "Frontend & Programming Tutor",
+      "2024 — Jan 2025",
+      "Abuja, Nigeria",
+    ],
+  },
+
+  {
+    bg: "FR",
+    label: "Work",
+    name: "Freelance\nDeveloper",
+    detail: [
+      "Frontend Development",
+      "UI/UX & Brand Design",
+      "2025 — Present",
     ],
   },
 ];
@@ -61,21 +89,44 @@ export const projects = [
     title: "Abuja Rentals",
     desc: "A modern rental and property discovery platform built for the Abuja housing market. Designed to simplify apartment hunting, property listings, bookings, and communication between renters, agents, and property owners with a clean and scalable user experience.",
     tags: ["Real Estate", "Full Stack", "Next.js"],
+    desktop_image: '/works/abuja-rentals-desktop.webp',
+    mobile_image: '/works/abuja-rentals-mobile.webp',
+
   },
   {
     num: "02",
     title: "ShowRoom",
     desc: "A redesigned movie discovery and entertainment platform focused on immersive browsing, personalized collections, reviews, ratings, and social engagement. Built with performance, modern UI systems, and scalable backend architecture in mind.",
     tags: ["Entertainment", "Web App", "NestJS"],
+    desktop_image: '/works/showroom-desktop.webp',
+    mobile_image: '/works/showroom-mobile.webp',
+
   },
+  // {
+  //   num: "03",
+  //   title: "Vendor Marketplace",
+  //   desc: "A marketplace platform for Instagram clothing vendors across Nigeria, enabling product listings, custom orders, escrow-style payments, delivery coordination, and vendor storefront management in one unified system.",
+  //   tags: ["Marketplace", "E-Commerce", "Startup"],
+  // },
   {
     num: "03",
-    title: "Vendor Marketplace",
+    title: "Boma's Fashion House",
     desc: "A marketplace platform for Instagram clothing vendors across Nigeria, enabling product listings, custom orders, escrow-style payments, delivery coordination, and vendor storefront management in one unified system.",
     tags: ["Marketplace", "E-Commerce", "Startup"],
+    desktop_image: '/works/bfh-desktop.webp',
+    mobile_image: '/works/bfh-mobile.webp',
+
   },
+  {
+    num: "04",
+    title: "Oflow",
+    desc: "A marketplace platform for Instagram clothing vendors across Nigeria, enabling product listings, custom orders, escrow-style payments, delivery coordination, and vendor storefront management in one unified system.",
+    tags: ["Marketplace", "E-Commerce", "Startup"],
+    desktop_image: '/works/oflow-desktop.png',
+  },
+
 ];
- 
+
 const H = [90, 270];
 const V = [0, 180];
 const TL = [90, 180];
@@ -168,9 +219,112 @@ export const DIGITS = {
 };
 
 export const socialLinks = [
-  {image: "/icons/github.svg", link: 'https://github.com/fash-io'},
-  {image: "/icons/linkedin.png", link: 'https://www.linkedin.com/in/favour-fasipe-1a69b732a/'},
-  {image: "/icons/phone.svg", link: 'tel:+2349073165770'},
-  {image: "/icons/whatsapp.svg", link: 'https://wa.me/2349073165770'},
+  { image: "/icons/github.svg", link: 'https://github.com/fash-io' },
+  { image: "/icons/linkedin.png", link: 'https://www.linkedin.com/in/favour-fasipe-1a69b732a/' },
+  { image: "/icons/phone.svg", link: 'tel:+2349073165770' },
+  { image: "/icons/whatsapp.svg", link: 'https://wa.me/2349073165770' },
   // {image: "/icons/x.svg", link: 'https://x.com/favourfasi48'},
+]
+
+export const navLinks = ["about.tsx", "projects.tsx", "contact.tsx"];
+export const images = [
+  'hero/main_img_1.webp',
+  'hero/main_img_2.webp',
+  'hero/main_img_3.webp',
+  'hero/main_img_4.webp',
+  'hero/main_img_5.webp',
+  'hero/main_img_6.webp',
+  'hero/main_img_7.webp',
+  'hero/main_img_8.webp',
+  'hero/main_img_9.webp',
+  'hero/main_img_10.webp',
+  'hero/main_img_11.webp',
+]
+
+export const tools = [
+  {
+    title: 'React',
+    icon: 'icons/react.svg',
+    id: 0
+  },
+  {
+    title: 'NextJS',
+    icon: 'icons/nextjs.svg',
+    id: 1
+  },
+  {
+    title: 'TypeScript',
+    icon: 'icons/typescript.svg',
+    id: 2
+  },
+  {
+    title: 'Tailwind CSS',
+    icon: 'icons/tailwindcss.svg',
+    id: 3
+  },
+  {
+    title: 'GSAP',
+    icon: 'icons/gsap.svg',
+    id: 4
+  },
+  {
+    title: 'Figma',
+    icon: 'icons/figma.svg',
+    id: 5
+  },
+  {
+    title: 'Photoshop',
+    icon: 'icons/photoshop.svg',
+    id: 6
+  },
+  {
+    title: 'Go',
+    icon: 'icons/go.svg',
+    id: 7
+  },
+  {
+    title: 'ChatGPT',
+    icon: 'icons/chatgpt.svg',
+    id: 8
+  },
+  {
+    title: 'Claude',
+    icon: 'icons/claude.png',
+    id: 9
+  },
+  {
+    title: 'Git',
+    icon: 'icons/git.svg',
+    id: 10
+  },
+  {
+    title: 'Github',
+    icon: 'icons/github.svg',
+    id: 11
+  },
+  {
+    title: 'Illustator',
+    icon: 'icons/illustrator.svg',
+    id: 12
+  },
+  {
+    title: 'Postgresql',
+    icon: 'icons/postgresql.svg',
+    id: 13
+  },
+  {
+    title: 'Python',
+    icon: 'icons/python.svg',
+    id: 14
+  },
+  {
+    title: 'Spotify',
+    icon: 'icons/spotify.svg',
+    id: 15
+  },
+  {
+    title: 'Vscode',
+    icon: 'icons/vscode.svg',
+    id: 16
+  },
 ]

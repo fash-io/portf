@@ -14,7 +14,7 @@ export default function Loader({ onComplete }) {
     ? "clamp(10rem, 25vw, 8rem)"
     : "clamp(8rem, 30vw, 16rem)";
   const numHeight = isMobile ? "12rem" : "15rem";
-  const numPad = isMobile ? "1rem 1rem 1rem 0" : "2rem";
+  const numPad = isMobile ? "0 1rem 5rem 0" : "5rem 2rem";
 
   useGSAP(() => {
     const numbers = loaderRef.current;
@@ -25,24 +25,47 @@ export default function Loader({ onComplete }) {
     gsap.delayedCall(0.05, () => {
       const itemHeight = numbers.children[0].getBoundingClientRect().height;
 
-      const tl = gsap.timeline();
+      const tl = gsap.timeline().delay(0.5);
 
+      tl.from(numbers, {
+        y: itemHeight,
+        ease: "power2.out",
+      });
       tl.to(numbers, {
         y: -(itemHeight * total),
         duration: 6,
         ease: "expo.inOut",
       })
-        .to({}, { duration: 0.25 })
-        .to(wrapper.querySelectorAll(".line"), {
-          yPercent: -100,
-          duration: 0.85,
-          ease: "power2.inOut",
-          stagger: 0.1,
-          onComplete: () => {
-            wrapper.style.display = "none";
-            onComplete?.();
+        .to(
+          numbers,
+          {
+            y: -(itemHeight * (total + 1)),
+            ease: "power2.out",
           },
-        });
+          "+=0.25",
+        )
+        .to(
+          numbers,
+          {
+            y: -(itemHeight * (total + 2)),
+            ease: "power2.out",
+          },
+          "+=1",
+        )
+        .to(
+          wrapper.querySelectorAll(".line"),
+          {
+            yPercent: -100,
+            duration: 0.85,
+            ease: "power2.inOut",
+            stagger: 0.1,
+            onComplete: () => {
+              wrapper.style.display = "none";
+              onComplete?.();
+            },
+          },
+          "+=0.5",
+        );
     });
   });
 
@@ -55,7 +78,7 @@ export default function Loader({ onComplete }) {
         inset: 0,
         display: "grid",
         gridTemplateColumns: `repeat(${cols}, 1fr)`,
-        height: "100vh",
+        height: "100lvh",
         overflow: "hidden",
       }}
     >
@@ -71,35 +94,67 @@ export default function Loader({ onComplete }) {
         className="line"
         style={{
           overflow: "hidden",
-          backgroundColor: BLACK,
           height: "100%",
           width: "100%",
           display: "flex",
           alignItems: "flex-end",
           justifyContent: "flex-end",
           padding: numPad,
+          backgroundColor: BLACK,
+          zIndex: 10,
         }}
       >
-        <div style={{ height: numHeight, overflow: "hidden" }}>
+        <div
+          style={{
+            height: numHeight,
+            overflow: "hidden",
+            position: "absolute",
+            bottom: "2rem",
+            display: "flex",
+          }}
+        >
           <div
             className="pix"
             ref={loaderRef}
             style={{
               fontSize: numSize,
+              height: numHeight,
               color: WHITE,
-              lineHeight: 1,
+              lineHeight: "10%",
               textAlign: "right",
               willChange: "transform",
-              height: numHeight,
               backgroundColor: BLACK,
             }}
           >
             {Array.from({ length: 101 }, (_, i) => (
               <div key={i} style={{ height: numHeight, lineHeight: numHeight }}>
-                {i}
+                {i}%
               </div>
             ))}
+            <div
+              style={{
+                height: numHeight,
+                lineHeight: numHeight,
+                fontSize: numSize,
+              }}
+            >
+              READY
+            </div>
           </div>
+          {/* <div
+            style={{
+              height: numHeight,
+              lineHeight: numHeight,
+              fontSize: numSize,
+              color: WHITE,
+              textAlign: "right",
+              willChange: "transform",
+              backgroundColor: BLACK,
+            }}
+            class="pix"
+          >
+            %
+          </div> */}
         </div>
       </div>
     </div>

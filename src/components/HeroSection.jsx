@@ -1,13 +1,11 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import Marquee from "./Marquee";
-import { BLACK, MID } from "../constants";
+import { BLACK, images, MID, navLinks } from "../constants";
 import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/all";
 
-const navLinks = ["about.tsx", "projects.tsx", "contact.tsx"];
-
-export default function HeroSection({ onReadyRegister }) {
+export default function HeroSection({ onReadyRegister, load }) {
   const containerRef = useRef(null);
   const nameRef = useRef(null);
   const textRef = useRef(null);
@@ -15,6 +13,7 @@ export default function HeroSection({ onReadyRegister }) {
   const navlinksRef = useRef(null);
   const imageRef = useRef(null);
   const scrollPositions = useRef([]);
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
   useEffect(() => {
     navLinks.map((link, i) => {
@@ -25,13 +24,36 @@ export default function HeroSection({ onReadyRegister }) {
     });
   }, []);
 
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+  const handleEnter = (e) => {
+    const l = e.target;
+    gsap.to(l, {
+      yPercent: -50,
+      ease: "expo.out",
+    });
+  };
+  const handleLeave = (e) => {
+    const l = e.target;
+    gsap.to(l, {
+      yPercent: 0,
+      ease: "bounce.out",
+      delay: 0.2,
+    });
+  };
 
   useGSAP(() => {
     if (!containerRef.current) return;
 
-    const tl = gsap.timeline({ paused: true });
-    const titleSplit = SplitText.create(nameRef.current, { type: "chars" });
+    const tl = gsap.timeline({ paused: load });
+    const titleSplit = SplitText.create(nameRef.current, {
+      type: "chars",
+    });
+
+    gsap.utils
+      .toArray(nameRef.current.querySelectorAll("span"))
+      .forEach((ref) => {
+        ref.addEventListener("mouseenter", handleEnter);
+        ref.addEventListener("mouseleave", handleLeave);
+      });
 
     tl.from(
       textRef.current,
@@ -42,9 +64,15 @@ export default function HeroSection({ onReadyRegister }) {
         titleSplit.chars,
         {
           yPercent: 200,
-          stagger: 0.02,
+          stagger: 0.05,
           duration: 0.8,
           ease: "power2.out",
+          onComplete: () => {
+            nameRef.current.style.overflow = "";
+            nameRef.current.querySelectorAll("div").forEach((ref) => {
+              ref.style.overflow = "";
+            });
+          },
         },
         0.2,
       )
@@ -73,7 +101,8 @@ export default function HeroSection({ onReadyRegister }) {
     onReadyRegister?.(() => tl.play());
 
     gsap.to(nameRef.current, {
-      y: 50,
+      scale: 1.2,
+      stagger: 0.2,
       scrollTrigger: {
         trigger: containerRef.current,
         start: "top top",
@@ -99,6 +128,29 @@ export default function HeroSection({ onReadyRegister }) {
         ease: "power1.inOut",
       });
     }
+
+    const container = imageRef.current;
+    const frames = container.querySelectorAll("img");
+    const hoverTl = gsap.timeline({ paused: true, repeat: -1 });
+
+    frames.forEach((frame, index) => {
+      if (index < frames.length - 1) {
+        hoverTl.set(frame, { display: "none" }, "+=0.12").set(
+          frames[index + 1],
+          {
+            display: "block",
+            x: () => gsap.utils.random(-20, 20),
+            y: () => gsap.utils.random(-20, 20),
+            skewX: () => gsap.utils.random(-5, 5),
+            skewY: () => gsap.utils.random(-5, 5),
+          },
+          "<",
+        );
+      }
+    });
+
+    container.addEventListener("mouseenter", () => hoverTl.play());
+    container.addEventListener("mouseleave", () => hoverTl.pause());
   }, []);
 
   return (
@@ -159,11 +211,24 @@ export default function HeroSection({ onReadyRegister }) {
               flexDirection: "column",
             }}
           >
-            <span style={{ display: "block", overflow: "hidden" }}>
-              AKINOLA
-            </span>
-            <span style={{ display: "block", overflow: "hidden" }}>FASIPE</span>
-            <span
+            <div style={{ display: "block", overflow: "hidden" }}>
+              <span>A</span>
+              <span>K</span>
+              <span>I</span>
+              <span>N</span>
+              <span>O</span>
+              <span>L</span>
+              <span>A</span>
+            </div>
+            <div style={{ display: "block", overflow: "hidden" }}>
+              <span>F</span>
+              <span>A</span>
+              <span>S</span>
+              <span>I</span>
+              <span>P</span>
+              <span>E</span>
+            </div>
+            <div
               style={{
                 display: "block",
                 color: "transparent",
@@ -171,8 +236,13 @@ export default function HeroSection({ onReadyRegister }) {
                 overflow: "hidden",
               }}
             >
-              FAVOUR
-            </span>
+              <span>F</span>
+              <span>A</span>
+              <span>V</span>
+              <span>O</span>
+              <span>U</span>
+              <span>R</span>
+            </div>
           </div>
 
           <div
@@ -228,18 +298,22 @@ export default function HeroSection({ onReadyRegister }) {
               padding: "1rem",
             }}
           >
-            <img
-              src="/main_img.png"
-              alt="Portfolio"
-              loading="eager"
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                maskImage:
-                  "linear-gradient(to left, black 99%, transparent 100%)",
-              }}
-            />
+            {images.map((src, i) => (
+              <img
+                key={i}
+                src={src}
+                alt="Portfolio"
+                loading="eager"
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  display: i == 0 ? "inline" : "none",
+                  maskImage:
+                    "linear-gradient(to left, black 99%, transparent 100%)",
+                }}
+              />
+            ))}
           </div>
           <div
             className="flex flex-col h-full justify-between"
@@ -262,21 +336,28 @@ export default function HeroSection({ onReadyRegister }) {
                 gap: isMobile ? "1.5rem" : "2.5rem",
                 listStyle: "none",
                 overflow: "hidden",
+                paddingBottom: "2rem",
               }}
               ref={navlinksRef}
             >
               {navLinks.map((s, i) => (
-                <li key={s} style={{ textAlign: "right" }}>
-                  <span
+                <li
+                  key={s}
+                  style={{
+                    textAlign: "right",
+                    position: "relative",
+                  }}
+                >
+                  <a
                     className="pix"
                     style={{
-                      fontSize: "0.8rem",
+                      fontSize: "1rem",
                       letterSpacing: "0.12em",
                       textTransform: "uppercase",
                       textDecoration: "none",
                       color: BLACK,
                       transition: "opacity 0.2s",
-                      cursor: "pointer",
+                      position: "relative",
                     }}
                     onClick={() => {
                       window.scrollTo({
@@ -285,14 +366,49 @@ export default function HeroSection({ onReadyRegister }) {
                       });
                     }}
                     onMouseEnter={(e) => {
-                      gsap.to(e.target, { opacity: 0.4, duration: 0.2 });
+                      gsap.to(e.target.querySelector(".dot"), {
+                        opacity: 1,
+                        marginTop: 0,
+                        scale: 1,
+                        duration: 0.3,
+                        ease: "power2.out",
+                      });
                     }}
                     onMouseLeave={(e) => {
-                      gsap.to(e.target, { opacity: 1, duration: 0.2 });
+                      gsap.to(e.target.querySelector(".dot"), {
+                        opacity: 0,
+                        marginTop: "0.5rem",
+                        scale: 0,
+                        duration: 0.3,
+                        ease: "power2.out",
+                      });
                     }}
                   >
                     {s}
-                  </span>
+                    <div
+                      style={{
+                        height: "0.5rem",
+                        left: "50%",
+                        position: "absolute",
+                        translate: "-50% 0rem",
+                        overflow: "hidden",
+                        bottom: "-1rem",
+                      }}
+                    >
+                      <div
+                        className="dot"
+                        style={{
+                          backgroundColor: MID,
+                          height: "0.5rem",
+                          width: "0.5rem",
+                          marginTop: "0.5rem",
+                          borderRadius: "50%",
+                          opacity: "0",
+                          scale: 0,
+                        }}
+                      ></div>
+                    </div>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -304,8 +420,8 @@ export default function HeroSection({ onReadyRegister }) {
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",
                 color: MID,
-                animation: "bounce 2s infinite",
                 opacity: 0,
+                visibility: "hidden",
               }}
             >
               Scroll Down

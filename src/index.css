@@ -18,8 +18,8 @@
   --font-sans: "'Space Mono', monospace";
   --font-heading: "mileast", sans-serif;
   --font-secondary: "delicatus", sans-serif;
-  --color-white: "#f5f3ee";
-  --color-black: "#0a0a0a";
+  --color-white: #f5f3ee;
+  --color-black: #0a0a0a;
   /* --color-white: "#0a0a0a";
   --color-black: "#f5f3ee"; */
 }

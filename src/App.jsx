@@ -10,49 +10,69 @@ import ContactSection from "./components/ContactSection";
 import { ScrollSmoother, ScrollTrigger } from "gsap/all";
 import Loader from "./components/Loader.jsx";
 import { useRef } from "react";
+import { ScrambleTextPlugin } from "gsap/all";
+import ContactButton from "./components/ContactButton.jsx";
+import CustomCursor from "./components/Cursor.jsx";
+import Filler from "./components/Filler.jsx";
 
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrambleTextPlugin);
 
 const App = () => {
+  const load = false;
   const heroReady = useRef(null);
+  const contactReady = useRef(null);
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+
   useGSAP(() => {
     ScrollSmoother.create({
       smooth: 3,
       effects: true,
     });
-    if (typeof window !== "undefined") {
+    if (typeof window !== "undefined" && load) {
       document.body.style.overflow = "hidden";
     }
   });
 
   return (
     <>
-      <Loader
-        onComplete={() => {
-          document.body.style.overflow = "";
-          heroReady.current?.();
-        }}
-      />
+      <CustomCursor />
+      {load && (
+        <Loader
+          onComplete={() => {
+            document.body.style.overflow = "";
+            heroReady.current?.();
+            contactReady.current?.();
+          }}
+        />
+      )}
       <div id="smooth-wrapper" style={{ zIndex: 2 }}>
         <div id="smooth-content">
           <main
             style={{
               background: WHITE,
               color: BLACK,
-              overflowX: "hidden",
+              overflow: "hidden",
               position: "relative",
               zIndex: 20,
             }}
           >
-            <HeroSection onReadyRegister={(fn) => (heroReady.current = fn)} />
+            <HeroSection
+              onReadyRegister={(fn) => (heroReady.current = fn)}
+              load={load}
+            />
             <AboutSection />
             <EducationSection />
             <ProjectsSection />
+            {isMobile ? "" : <Filler />}
             <SkillsSection />
           </main>
           <ContactSection />
         </div>
       </div>
+      <ContactButton
+        onReadyRegister={(fn) => (contactReady.current = fn)}
+        load={load}
+      />
     </>
   );
 };
