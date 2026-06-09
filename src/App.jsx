@@ -18,7 +18,7 @@ import Filler from "./components/Filler.jsx";
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrambleTextPlugin);
 
 const App = () => {
-  const load = false;
+  const load = true;
   const heroReady = useRef(null);
   const contactReady = useRef(null);
   const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
