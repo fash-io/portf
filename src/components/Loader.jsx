@@ -86,7 +86,12 @@ export default function Loader({ onComplete }) {
         <div
           key={i}
           className="line"
-          style={{ backgroundColor: BLACK, height: "100%", width: "100%" }}
+          style={{
+            backgroundColor: BLACK,
+            height: "100%",
+            width: "100%",
+            zIndex: 1,
+          }}
         />
       ))}
 
@@ -101,7 +106,7 @@ export default function Loader({ onComplete }) {
           justifyContent: "flex-end",
           padding: numPad,
           backgroundColor: BLACK,
-          zIndex: 10,
+          zIndex: 100,
         }}
       >
         <div
@@ -109,7 +114,7 @@ export default function Loader({ onComplete }) {
             height: numHeight,
             overflow: "hidden",
             position: "absolute",
-            bottom: "2rem",
+            bottom: isMobile ? "8rem" : "2rem",
             display: "flex",
           }}
         >
@@ -135,26 +140,14 @@ export default function Loader({ onComplete }) {
               style={{
                 height: numHeight,
                 lineHeight: numHeight,
-                fontSize: numSize,
+                fontSize: isMobile
+                  ? "clamp(7rem, 15vw, 8rem)"
+                  : "clamp(8rem, 30vw, 16rem)",
               }}
             >
               READY
             </div>
           </div>
-          {/* <div
-            style={{
-              height: numHeight,
-              lineHeight: numHeight,
-              fontSize: numSize,
-              color: WHITE,
-              textAlign: "right",
-              willChange: "transform",
-              backgroundColor: BLACK,
-            }}
-            class="pix"
-          >
-            %
-          </div> */}
         </div>
       </div>
     </div>

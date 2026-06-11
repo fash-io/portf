@@ -88,14 +88,14 @@ export default function ProjectsSection() {
         minHeight: "100vh",
         color: BLACK,
         overflow: "hidden",
-        borderBottom: "1px solid",
+        borderBottom: isMobile ? "none" : "1px solid",
         borderColor: BLACK,
       }}
     >
       <div
         style={{
-          padding: isMobile ? "4rem 1.5rem 3rem" : "5rem 3rem 4rem",
-          borderBottom: `1px solid ${BLACK}`,
+          padding: "5rem 3rem",
+          borderBottom: isMobile ? "none" : `1px solid ${BLACK}`,
         }}
       >
         <div
@@ -151,7 +151,6 @@ export default function ProjectsSection() {
             justifyContent: "center",
           }}
         >
-          {/* Inner wrapper — expands when phone absent on desktop */}
           <div
             style={{
               position: "relative",
@@ -211,7 +210,6 @@ export default function ProjectsSection() {
               </div>
             </div>
 
-            {/* Phone mockup — always in DOM, GSAP animates in/out */}
             <div
               ref={phoneWrapRef}
               style={{
@@ -259,14 +257,12 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Project list panel */}
         <div
           style={{
             flex: 1,
             display: "flex",
             flexDirection: "column",
             borderRight: isMobile ? "none" : `1px solid ${BLACK}`,
-            borderTop: isMobile ? `1px solid ${BLACK}` : "none",
           }}
         >
           {projects.map((p, i) => {
@@ -278,7 +274,7 @@ export default function ProjectsSection() {
                 onMouseEnter={() => !isMobile && setActive(i)}
                 style={{
                   flex: isMobile ? "none" : 1,
-                  padding: isMobile ? "1.6rem 1.5rem" : "0 2.5rem",
+                  padding: isMobile ? "1.6rem 3rem" : "0 2.5rem",
                   borderBottom:
                     i + 1 === projects.length ? "none" : `1px solid ${BORDER}`,
                   display: "flex",
@@ -348,7 +344,23 @@ export default function ProjectsSection() {
                     transition: "opacity 0.2s ease, transform 0.2s ease",
                   }}
                 >
-                  ↗
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    width="24"
+                    height="24"
+                    color="currentColor"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  >
+                    <path d="M16.5 7.5L6 18"></path>
+                    <path
+                      d="M8 6.18791C8 6.18791 16.0479 5.50949 17.2692 6.73079C18.4906 7.95209 17.812 16 17.812 16"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
                 </span>
               </div>
             );

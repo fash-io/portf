@@ -34,12 +34,16 @@ export default function SkillsSection() {
     });
 
     if (isMobile) {
-      gsap.from(iconsRef.current.querySelectorAll("img"), {
+      const icons = gsap.utils.toArray(
+        iconsRef.current.querySelectorAll("img"),
+      );
+
+      gsap.from([...icons.sort(() => Math.random() - 0.5)], {
         xPercent: 100,
         stagger: 0.09,
         scrollTrigger: {
           trigger: iconsRef.current,
-          start: "top 65%",
+          start: "top 50%",
         },
         ease: "power2.out",
       });
@@ -229,47 +233,53 @@ export default function SkillsSection() {
                   {s.sub}
                 </div>
               </div>
-              {/* <div
-                style={{
-                  fontFamily: "'Space Mono', monospace",
-                  fontSize: "1.2rem",
-                  color: MID,
-                }}
-              >
-                ↗
-              </div> */}
             </div>
           ))}
         </div>
       </section>
       {isMobile && (
-        <div
-          style={{
-            display: "flex",
+        <>
+          <div
+            style={{
+              display: "flex",
 
-            gap: "2rem",
-            padding: isMobile ? "2rem 1rem" : "3rem 5rem",
-            flexWrap: "wrap",
-            background: BLACK,
-            justifyContent: "center",
-            position: "relative",
-            borderRadius: "25px",
-          }}
-          ref={iconsRef}
-        >
-          <div className="absolute inset-0 border-white border-8 rounded-3xl"></div>
-          {tools.map((tool, i) => (
-            <div
-              key={i}
+              gap: "2rem",
+              padding: "2rem 0.5rem",
+              margin: "0.5rem",
+
+              flexWrap: "wrap",
+              background: BLACK,
+              justifyContent: "center",
+              position: "relative",
+              borderRadius: "25px",
+            }}
+            ref={iconsRef}
+          >
+            <h1
               style={{
-                height: "4rem",
-                overflow: "hidden",
+                textAlign: "center",
+                fontSize: "clamp(8rem, 100vw, 8rem)",
+                color: "transparent",
+                WebkitTextStroke: `1.5px ${BLACK}`,
+                zIndex: -1,
               }}
+              className="abs-x-center bottom-[80%]"
             >
-              <img src={tool.icon} className=" h-full object-contain" />
-            </div>
-          ))}
-        </div>
+              TOOLS
+            </h1>
+            {tools.map((tool, i) => (
+              <div
+                key={i}
+                style={{
+                  height: "4rem",
+                  overflow: "hidden",
+                }}
+              >
+                <img src={tool.icon} className=" h-full object-contain" />
+              </div>
+            ))}
+          </div>
+        </>
       )}
     </>
   );
