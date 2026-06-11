@@ -85,7 +85,7 @@ export default function ProjectsSection() {
       id="projects"
       style={{
         fontFamily: "'Bebas Neue', sans-serif",
-        minHeight: "100vh",
+        minHeight: "100dvh",
         color: BLACK,
         overflow: "hidden",
         borderBottom: isMobile ? "none" : "1px solid",
@@ -136,7 +136,7 @@ export default function ProjectsSection() {
         style={{
           display: "flex",
           flexDirection: isMobile ? "column" : "row",
-          minHeight: isMobile ? "auto" : "calc(100vh - 14rem)",
+          minHeight: isMobile ? "auto" : "calc(100dvh - 14rem)",
         }}
       >
         <div
@@ -352,13 +352,13 @@ export default function ProjectsSection() {
                     color="currentColor"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
                   >
                     <path d="M16.5 7.5L6 18"></path>
                     <path
                       d="M8 6.18791C8 6.18791 16.0479 5.50949 17.2692 6.73079C18.4906 7.95209 17.812 16 17.812 16"
-                      stroke-linejoin="round"
+                      strokeLinejoin="round"
                     ></path>
                   </svg>
                 </span>

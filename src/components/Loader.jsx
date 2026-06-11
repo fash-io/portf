@@ -7,6 +7,15 @@ export default function Loader({ onComplete }) {
   const loaderRef = useRef(null);
   const wrapperRef = useRef(null);
 
+  const ua = navigator.userAgent;
+
+  const isSafari =
+    /Safari/.test(ua) &&
+    !/Chrome/.test(ua) &&
+    !/CriOS/.test(ua) &&
+    !/FxiOS/.test(ua) &&
+    !/EdgiOS/.test(ua);
+
   const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
   const cols = isMobile ? 2 : 4;
@@ -78,7 +87,7 @@ export default function Loader({ onComplete }) {
         inset: 0,
         display: "grid",
         gridTemplateColumns: `repeat(${cols}, 1fr)`,
-        height: "100lvh",
+        height: isSafari ? "120dvh" : "100dvh",
         overflow: "hidden",
       }}
     >

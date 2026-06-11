@@ -164,7 +164,7 @@ export default function HeroSection({ onReadyRegister, load }) {
     >
       <section
         style={{
-          height: "100vh",
+          minHeight: "100dvh",
           display: "flex",
           flexDirection: isMobile ? "column" : "row",
           position: "relative",
