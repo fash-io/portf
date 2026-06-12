@@ -162,7 +162,7 @@ export default function ContactSection() {
               rotate: "6deg",
             }}
             src="https://open.spotify.com/embed/album/07iqzVICrgPFOpXem6MEpU?utm_source=generator"
-            height={isMobile ? "200" : "352"}
+            height={isMobile ? "250" : "352"}
             frameBorder="0"
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
             loading="lazy"
