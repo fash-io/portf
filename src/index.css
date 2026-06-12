@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
 @import "tailwindcss";
 
 @font-face {
@@ -18,6 +19,7 @@
   --font-sans: "'Space Mono', monospace";
   --font-heading: "mileast", sans-serif;
   --font-secondary: "delicatus", sans-serif;
+  --font-title: "Bebas Neue", sans-serif;
   --color-white: #f5f3ee;
   --color-black: #0a0a0a;
   /* --color-white: "#0a0a0a";
@@ -61,7 +63,7 @@ body {
 }
 
 .jack-section {
-  @apply md:h-[110dvh] h-dvh overflow-hidden md:translate-y-[-15%]! md:mt-0 mt-20;
+  @apply lg:h-[110dvh] h-dvh overflow-hidden lg:translate-y-[-15%]! lg:mt-0 mt-20;
 
   .center-text {
     @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-[9vw] flex justify-center items-center bg-[#ffffff1a] backdrop-blur-xl rounded-full;

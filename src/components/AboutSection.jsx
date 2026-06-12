@@ -2,11 +2,12 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { BLACK, MID } from "../constants";
+import { useMobile } from "./MobileContext";
 
 export default function AboutSection() {
   const titleRef = useRef(null);
   const contentRef = useRef(null);
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+  const isMobile = useMobile();
 
   useGSAP(() => {
     gsap.from(contentRef.current?.querySelectorAll("p"), {
@@ -48,7 +49,7 @@ export default function AboutSection() {
           borderRight: `1px solid ${BLACK}`,
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
+          justifyContent: "start",
         }}
       >
         <div

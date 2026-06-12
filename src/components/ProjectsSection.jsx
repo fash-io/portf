@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import gsap from "gsap";
 import {
   BLACK,
@@ -11,22 +11,11 @@ import {
   BORDER,
 } from "../constants";
 import { useGSAP } from "@gsap/react";
-
-function useIsMobile(breakpoint = 768) {
-  const [isMobile, setIsMobile] = useState(
-    () => typeof window !== "undefined" && window.innerWidth < breakpoint,
-  );
-  useEffect(() => {
-    const handler = () => setIsMobile(window.innerWidth < breakpoint);
-    window.addEventListener("resize", handler);
-    return () => window.removeEventListener("resize", handler);
-  }, [breakpoint]);
-  return isMobile;
-}
+import { useMobile } from "./MobileContext";
 
 export default function ProjectsSection() {
   const [active, setActive] = useState(0);
-  const isMobile = useIsMobile();
+  const isMobile = useMobile();
 
   const screenRef = useRef(null);
   const desktopRef = useRef(null);
@@ -154,10 +143,10 @@ export default function ProjectsSection() {
           <div
             style={{
               position: "relative",
-              width: isMobile ? "100%" : "78%",
               maxWidth: isMobile ? "none" : hasMobileImage ? "480px" : "560px",
               transition: "max-width 0.55s cubic-bezier(0.4,0,0.2,1)",
             }}
+            className={`${isMobile ? "w-full md:w-3/4" : "w-[78%]"}`}
           >
             <div
               ref={desktopRef}

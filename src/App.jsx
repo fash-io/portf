@@ -14,14 +14,15 @@ import { ScrambleTextPlugin } from "gsap/all";
 import ContactButton from "./components/ContactButton.jsx";
 import CustomCursor from "./components/Cursor.jsx";
 import Filler from "./components/Filler.jsx";
+import { useMobile } from "./components/MobileContext.jsx";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrambleTextPlugin);
 
 const App = () => {
-  const load = true;
+  const load = false;
   const heroReady = useRef(null);
   const contactReady = useRef(null);
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+  const isMobile = useMobile();
 
   useGSAP(() => {
     ScrollSmoother.create({

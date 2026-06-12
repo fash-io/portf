@@ -4,6 +4,7 @@ import Marquee from "./Marquee";
 import { BLACK, images, MID, navLinks } from "../constants";
 import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/all";
+import { useMobile } from "./MobileContext";
 
 export default function HeroSection({ onReadyRegister, load }) {
   const containerRef = useRef(null);
@@ -13,7 +14,7 @@ export default function HeroSection({ onReadyRegister, load }) {
   const navlinksRef = useRef(null);
   const imageRef = useRef(null);
   const scrollPositions = useRef([]);
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+  const isMobile = useMobile();
 
   useEffect(() => {
     navLinks.map((link, i) => {
@@ -202,7 +203,7 @@ export default function HeroSection({ onReadyRegister, load }) {
             ref={nameRef}
             className="font-heading"
             style={{
-              fontSize: "clamp(4rem, 20vw, 11rem)",
+              fontSize: "clamp(4rem, 15vw, 11rem)",
               lineHeight: 0.88,
               letterSpacing: "-0.01em",
               textTransform: "uppercase",

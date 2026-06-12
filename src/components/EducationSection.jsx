@@ -1,11 +1,12 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { BLACK, educationData, MID, WHITE_HOVER } from "../constants";
+import { BLACK, BORDER, educationData, MID, WHITE_HOVER } from "../constants";
+import { useMobile } from "./MobileContext";
 
 export default function EducationSection() {
   const containerRef = useRef(null);
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+  const isMobile = useMobile();
 
   useGSAP(() => {
     gsap.from(containerRef.current?.querySelectorAll("[data-education-card]"), {
@@ -36,7 +37,6 @@ export default function EducationSection() {
             data-education-card
             style={{
               padding: "6rem 3rem",
-              // minHeight: "18rem",
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
@@ -46,7 +46,9 @@ export default function EducationSection() {
               overflow: "hidden",
               transition: "background 0.3s ease",
             }}
-            className={i === 2 && isMobile ? "col-span-2 border-t" : ""}
+            className={
+              i === 2 && isMobile ? "max-md:col-span-2 max-md:border-t" : ""
+            }
             onMouseEnter={(e) => {
               gsap.to(e.currentTarget, {
                 backgroundColor: WHITE_HOVER,

@@ -107,7 +107,7 @@ function Colon({ cellSize, blink, isMobile }) {
 }
 
 export default function Clock() {
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+  const isMobile = useMobile();
   const [time, setTime] = useState(new Date());
   const [blink, setBlink] = useState(true);
   const containerRef = useRef();

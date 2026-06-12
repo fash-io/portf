@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { BLACK, ACCENT2 } from "../constants";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { useMobile } from "./MobileContext";
 
 export default function ContactButton({ onReadyRegister, load }) {
   const ringRef = useRef(null);
@@ -10,7 +11,7 @@ export default function ContactButton({ onReadyRegister, load }) {
   const rotRef = useRef(0);
   const contactYRef = useRef(0);
   const isVisible = useRef(false);
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+  const isMobile = useMobile();
 
   useGSAP(() => {
     const el = document.querySelector(`#contact`);

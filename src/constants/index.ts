@@ -248,7 +248,7 @@ export const tools = [
     id: 0
   },
   {
-    title: 'NextJS',
+    title: 'Next.js',
     icon: 'icons/nextjs.svg',
     id: 1
   },
@@ -298,17 +298,17 @@ export const tools = [
     id: 10
   },
   {
-    title: 'Github',
+    title: 'GitHub',
     icon: 'icons/github.svg',
     id: 11
   },
   {
-    title: 'Illustator',
+    title: 'Illustrator',
     icon: 'icons/illustrator.svg',
     id: 12
   },
   {
-    title: 'Postgresql',
+    title: 'PostgreSQL',
     icon: 'icons/postgresql.svg',
     id: 13
   },
@@ -323,8 +323,9 @@ export const tools = [
     id: 15
   },
   {
-    title: 'Vscode',
+    title: 'VS Code',
     icon: 'icons/vscode.svg',
     id: 16
   },
+
 ]

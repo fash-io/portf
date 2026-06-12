@@ -2,6 +2,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { BLACK, WHITE } from "../constants";
+import { useMobile } from "./MobileContext";
 
 export default function Loader({ onComplete }) {
   const loaderRef = useRef(null);
@@ -16,7 +17,7 @@ export default function Loader({ onComplete }) {
     !/FxiOS/.test(ua) &&
     !/EdgiOS/.test(ua);
 
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+  const isMobile = useMobile();
 
   const cols = isMobile ? 2 : 4;
   const numSize = isMobile
@@ -87,7 +88,7 @@ export default function Loader({ onComplete }) {
         inset: 0,
         display: "grid",
         gridTemplateColumns: `repeat(${cols}, 1fr)`,
-        height: isSafari ? "120dvh" : "100dvh",
+        height: isSafari && isMobile ? "120dvh" : "100dvh",
         overflow: "hidden",
       }}
     >
@@ -99,7 +100,7 @@ export default function Loader({ onComplete }) {
             backgroundColor: BLACK,
             height: "100%",
             width: "100%",
-            zIndex: 1,
+            zIndex: 0,
           }}
         />
       ))}
@@ -115,7 +116,7 @@ export default function Loader({ onComplete }) {
           justifyContent: "flex-end",
           padding: numPad,
           backgroundColor: BLACK,
-          zIndex: 100,
+          zIndex: 1001,
         }}
       >
         <div
@@ -123,8 +124,9 @@ export default function Loader({ onComplete }) {
             height: numHeight,
             overflow: "hidden",
             position: "absolute",
-            bottom: isMobile ? "8rem" : "2rem",
+            bottom: isMobile && isSafari ? "8rem" : "2rem",
             display: "flex",
+            zIndex: 1001,
           }}
         >
           <div
@@ -138,10 +140,18 @@ export default function Loader({ onComplete }) {
               textAlign: "right",
               willChange: "transform",
               backgroundColor: BLACK,
+              zIndex: 1001,
             }}
           >
             {Array.from({ length: 101 }, (_, i) => (
-              <div key={i} style={{ height: numHeight, lineHeight: numHeight }}>
+              <div
+                key={i}
+                style={{
+                  height: numHeight,
+                  lineHeight: numHeight,
+                  zIndex: 1001,
+                }}
+              >
                 {i}%
               </div>
             ))}
@@ -152,6 +162,7 @@ export default function Loader({ onComplete }) {
                 fontSize: isMobile
                   ? "clamp(7rem, 15vw, 8rem)"
                   : "clamp(8rem, 30vw, 16rem)",
+                zIndex: 1001,
               }}
             >
               READY

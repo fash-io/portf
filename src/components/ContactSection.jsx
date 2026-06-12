@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import { BLACK, MID, socialLinks, WHITE } from "../constants";
 import { SplitText } from "gsap/all";
 import { LiveClock } from "./LiveClock";
+import { useMobile } from "./MobileContext";
 
 export default function ContactSection() {
   const footerRef = useRef(null);
@@ -12,7 +13,7 @@ export default function ContactSection() {
   const bottomRef = useRef(null);
   const dockRef = useRef(null);
   const spotifyRef = useRef(null);
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+  const isMobile = useMobile();
 
   useGSAP(() => {
     const split = SplitText.create(headingRef.current, { type: "chars" });
@@ -121,11 +122,11 @@ export default function ContactSection() {
         <div
           style={{
             display: "flex",
-            justifyContent: isMobile ? "space-around" : "space-between",
+            justifyContent: "space-between",
             flexDirection: isMobile ? "column" : "row",
             flex: 1,
             alignItems: isMobile ? "" : "center",
-            padding: isMobile ? "2rem 0" : "2rem 5rem 2rem 0",
+            padding: isMobile ? "2rem 0 0" : "2rem 5rem 2rem 0",
           }}
         >
           <div
@@ -161,9 +162,8 @@ export default function ContactSection() {
               rotate: "6deg",
             }}
             src="https://open.spotify.com/embed/album/07iqzVICrgPFOpXem6MEpU?utm_source=generator"
-            height={isMobile ? "250" : "352"}
+            height={isMobile ? "200" : "352"}
             frameBorder="0"
-            allowFullScreen=""
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
             loading="lazy"
           ></iframe>

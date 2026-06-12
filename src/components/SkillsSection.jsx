@@ -2,11 +2,12 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { BLACK, BORDER, MID, skills, tools } from "../constants";
+import { useMobile } from "./MobileContext";
 
 export default function SkillsSection() {
   const containerRef = useRef(null);
   const iconsRef = useRef(null);
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
+  const isMobile = useMobile();
 
   useGSAP(() => {
     gsap.set(containerRef.current?.querySelectorAll("[data-skill-item]"), {
@@ -31,6 +32,7 @@ export default function SkillsSection() {
       y: 0,
       duration: 0.6,
       stagger: 0.1,
+      ease: "power2.out",
     });
 
     if (isMobile) {
@@ -238,48 +240,44 @@ export default function SkillsSection() {
         </div>
       </section>
       {isMobile && (
-        <>
-          <div
+        <div
+          style={{
+            display: "flex",
+            gap: "2rem",
+            padding: "2rem 0.5rem",
+            flexWrap: "wrap",
+            background: BLACK,
+            justifyContent: "center",
+            position: "relative",
+            borderRadius: "25px",
+          }}
+          ref={iconsRef}
+          className="m-2 md:mt-40"
+        >
+          <h1
             style={{
-              display: "flex",
-
-              gap: "2rem",
-              padding: "2rem 0.5rem",
-              margin: "0.5rem",
-
-              flexWrap: "wrap",
-              background: BLACK,
-              justifyContent: "center",
-              position: "relative",
-              borderRadius: "25px",
+              textAlign: "center",
+              fontSize: "clamp(8rem, 100vw, 8rem)",
+              color: "transparent",
+              WebkitTextStroke: `1.5px ${BLACK}`,
+              zIndex: -1,
             }}
-            ref={iconsRef}
+            className="abs-x-center bottom-[80%]"
           >
-            <h1
+            TOOLS
+          </h1>
+          {tools.map((tool, i) => (
+            <div
+              key={i}
               style={{
-                textAlign: "center",
-                fontSize: "clamp(8rem, 100vw, 8rem)",
-                color: "transparent",
-                WebkitTextStroke: `1.5px ${BLACK}`,
-                zIndex: -1,
+                height: "4rem",
+                overflow: "hidden",
               }}
-              className="abs-x-center bottom-[80%]"
             >
-              TOOLS
-            </h1>
-            {tools.map((tool, i) => (
-              <div
-                key={i}
-                style={{
-                  height: "4rem",
-                  overflow: "hidden",
-                }}
-              >
-                <img src={tool.icon} className=" h-full object-contain" />
-              </div>
-            ))}
-          </div>
-        </>
+              <img src={tool.icon} className=" h-full object-contain" />
+            </div>
+          ))}
+        </div>
       )}
     </>
   );
