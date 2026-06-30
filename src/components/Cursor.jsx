@@ -20,6 +20,14 @@ export default function Cursor() {
 
     window.addEventListener("mousemove", move);
 
+    document.addEventListener("mouseleave", () => {
+      cursorRef.current.style.opacity = 0;
+    });
+
+    document.addEventListener("mouseenter", () => {
+      cursorRef.current.style.opacity = 100;
+    });
+
     gsap.ticker.add(() => {
       x += (mouseX - x) * 0.22;
       y += (mouseY - y) * 0.22;
@@ -35,8 +43,9 @@ export default function Cursor() {
 
     const enter = () => {
       gsap.to(cursor, {
-        scale: 1.4,
+        scale: 1.5,
         duration: 0.2,
+        rotate: 15,
         ease: "power3.out",
       });
     };
@@ -45,6 +54,7 @@ export default function Cursor() {
       gsap.to(cursor, {
         scale: 1,
         duration: 0.2,
+        rotate: 0,
         ease: "power3.out",
       });
     };
@@ -84,6 +94,7 @@ export default function Cursor() {
           pointerEvents: "none",
           transform: "translate(-2px, -2px)",
           willChange: "transform",
+          opacity: 0,
         }}
       >
         <svg width="28" height="28" viewBox="0 0 28 28" fill="none">

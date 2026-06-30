@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { BLACK, WHITE } from "../constants";
@@ -7,7 +7,7 @@ import { useMobile } from "./MobileContext";
 export default function Loader({ onComplete }) {
   const loaderRef = useRef(null);
   const wrapperRef = useRef(null);
-
+  const tlRef = useRef(null);
   const ua = navigator.userAgent;
 
   const isSafari =
@@ -26,34 +26,79 @@ export default function Loader({ onComplete }) {
   const numHeight = isMobile ? "12rem" : "15rem";
   const numPad = isMobile ? "0 1rem 5rem 0" : "5rem 2rem";
 
+  const loadImage = (src) => {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = resolve;
+      img.onerror = reject;
+
+      img.src = src;
+    });
+  };
+
+  const [progress, setProgress] = useState(0);
+  const assets = [document.fonts.ready, loadImage("hero/main_img_1.webp")];
+
+  const preload = async () => {
+    let completed = 0;
+    assets.forEach((asset) => {
+      asset.then(() => {
+        completed++;
+        setProgress(Math.round((completed / assets.length) * 100));
+      });
+    });
+
+    await Promise.all(assets);
+  };
+  useEffect(() => {
+    preload();
+  });
+
+  useEffect(() => {
+    if (progress >= 100) {
+      tlRef.current.play();
+      tlRef.current.removePause("wait");
+    }
+  }, [progress, tlRef]);
+
   useGSAP(() => {
     const numbers = loaderRef.current;
     const wrapper = wrapperRef.current;
+    const tl = gsap.timeline().delay(0.5);
+    tlRef.current = tl;
 
     const total = 100;
 
     gsap.delayedCall(0.05, () => {
       const itemHeight = numbers.children[0].getBoundingClientRect().height;
 
-      const tl = gsap.timeline().delay(0.5);
-
       tl.from(numbers, {
         y: itemHeight,
         ease: "power2.out",
       });
+      tl.addLabel("wait");
+
+      tl.to(numbers, {
+        y: -(itemHeight * 25),
+        duration: 3,
+        ease: "expo.inOut",
+      });
+
+      tl.addPause("wait");
+
       tl.to(numbers, {
         y: -(itemHeight * total),
         duration: 6,
         ease: "expo.inOut",
-      })
-        .to(
-          numbers,
-          {
-            y: -(itemHeight * (total + 1)),
-            ease: "power2.out",
-          },
-          "+=0.25",
-        )
+      });
+      tl.to(
+        numbers,
+        {
+          y: -(itemHeight * (total + 1)),
+          ease: "power2.out",
+        },
+        "+=0.25",
+      )
         .to(
           numbers,
           {
