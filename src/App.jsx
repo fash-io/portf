@@ -19,7 +19,7 @@ import { useMobile } from "./components/MobileContext.jsx";
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrambleTextPlugin);
 
 const App = () => {
-  const load = false;
+  const load = true;
   const heroReady = useRef(null);
   const contactReady = useRef(null);
   const isMobile = useMobile();
