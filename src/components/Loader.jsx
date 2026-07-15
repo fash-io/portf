@@ -8,6 +8,7 @@ export default function Loader({ onComplete }) {
   const loaderRef = useRef(null);
   const wrapperRef = useRef(null);
   const tlRef = useRef(null);
+  const readyRef = useRef(false); 
   const ua = navigator.userAgent;
 
   const isSafari =
@@ -26,45 +27,54 @@ export default function Loader({ onComplete }) {
   const numHeight = isMobile ? "12rem" : "15rem";
   const numPad = isMobile ? "0 1rem 5rem 0" : "5rem 2rem";
 
-  const loadImage = (src) => {
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = resolve;
-      img.onerror = reject;
-
-      img.src = src;
-    });
-  };
-
   const [progress, setProgress] = useState(0);
-  const assets = [document.fonts.ready, loadImage("hero/main_img_1.webp")];
 
-  const preload = async () => {
+  // Preload assets exactly once. Previously this effect had no
+  // dependency array, so it reran on every render, recreating the
+  // Image element and promises each time and causing progress to
+  // resolve almost instantly and unpredictably.
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadImage = (src) =>
+      new Promise((resolve) => {
+        const img = new Image();
+        img.onload = resolve;
+        img.onerror = resolve;
+        img.src = src;
+      });
+
+    const assets = [document.fonts.ready, loadImage("hero/main_img_1.webp")];
     let completed = 0;
+
     assets.forEach((asset) => {
       asset.then(() => {
+        if (cancelled) return;
         completed++;
         setProgress(Math.round((completed / assets.length) * 100));
       });
     });
 
-    await Promise.all(assets);
-  };
-  useEffect(() => {
-    preload();
-  });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
+  // Once assets are ready, resume the timeline if it's currently
+  // sitting paused at the "wait" label. If it hasn't reached that
+  // point yet, readyRef just gets checked when it gets there.
   useEffect(() => {
     if (progress >= 100) {
-      tlRef.current.play();
-      tlRef.current.removePause("wait");
+      readyRef.current = true;
+      tlRef.current?.play();
     }
-  }, [progress, tlRef]);
+  }, [progress]);
 
   useGSAP(() => {
     const numbers = loaderRef.current;
     const wrapper = wrapperRef.current;
-    const tl = gsap.timeline().delay(0.5);
+
+    const tl = gsap.timeline({ paused: true }).delay(0.5);
     tlRef.current = tl;
 
     const total = 100;
@@ -84,7 +94,14 @@ export default function Loader({ onComplete }) {
         ease: "expo.inOut",
       });
 
-      tl.addPause("wait");
+      // When playback reaches "wait", GSAP pauses automatically.
+      // If assets already finished loading by then, immediately
+      // resume instead of sitting on a pointless pause.
+      tl.addPause("wait", () => {
+        if (readyRef.current) {
+          tl.play();
+        }
+      });
 
       tl.to(numbers, {
         y: -(itemHeight * total),
@@ -121,6 +138,11 @@ export default function Loader({ onComplete }) {
           },
           "+=0.5",
         );
+
+      // Now that the whole sequence exists, kick it off. It'll run
+      // the intro, then genuinely wait at "wait" for real asset load
+      // (via the progress effect above) unless already ready.
+      tl.play();
     });
   });
 
