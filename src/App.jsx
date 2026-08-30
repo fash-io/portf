@@ -13,7 +13,6 @@ import { useRef } from "react";
 import { ScrambleTextPlugin } from "gsap/all";
 import ContactButton from "./components/ContactButton.jsx";
 import CustomCursor from "./components/Cursor.jsx";
-import Filler from "./components/Filler.jsx";
 import { useMobile } from "./components/MobileContext.jsx";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrambleTextPlugin);
@@ -64,7 +63,6 @@ const App = () => {
             <AboutSection />
             <EducationSection />
             <ProjectsSection />
-            {isMobile ? "" : <Filler />}
             <SkillsSection />
           </main>
           <ContactSection />

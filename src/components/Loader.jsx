@@ -8,7 +8,7 @@ export default function Loader({ onComplete }) {
   const loaderRef = useRef(null);
   const wrapperRef = useRef(null);
   const tlRef = useRef(null);
-  const readyRef = useRef(false); 
+  const readyRef = useRef(false);
   const ua = navigator.userAgent;
 
   const isSafari =
@@ -27,12 +27,9 @@ export default function Loader({ onComplete }) {
   const numHeight = isMobile ? "12rem" : "15rem";
   const numPad = isMobile ? "0 1rem 5rem 0" : "5rem 2rem";
 
-  const [progress, setProgress] = useState(0);
+  const [ready, setReady] = useState(false);
 
-  // Preload assets exactly once. Previously this effect had no
-  // dependency array, so it reran on every render, recreating the
-  // Image element and promises each time and causing progress to
-  // resolve almost instantly and unpredictably.
+  // Preload assets exactly once.
   useEffect(() => {
     let cancelled = false;
 
@@ -44,16 +41,11 @@ export default function Loader({ onComplete }) {
         img.src = src;
       });
 
-    const assets = [document.fonts.ready, loadImage("hero/main_img_1.webp")];
-    let completed = 0;
-
-    assets.forEach((asset) => {
-      asset.then(() => {
-        if (cancelled) return;
-        completed++;
-        setProgress(Math.round((completed / assets.length) * 100));
-      });
-    });
+    Promise.all([document.fonts.ready, loadImage("hero/main_img_1.webp")]).then(
+      () => {
+        if (!cancelled) setReady(true);
+      },
+    );
 
     return () => {
       cancelled = true;
@@ -64,11 +56,11 @@ export default function Loader({ onComplete }) {
   // sitting paused at the "wait" label. If it hasn't reached that
   // point yet, readyRef just gets checked when it gets there.
   useEffect(() => {
-    if (progress >= 100) {
+    if (ready) {
       readyRef.current = true;
       tlRef.current?.play();
     }
-  }, [progress]);
+  }, [ready]);
 
   useGSAP(() => {
     const numbers = loaderRef.current;
@@ -77,22 +69,15 @@ export default function Loader({ onComplete }) {
     const tl = gsap.timeline({ paused: true }).delay(0.5);
     tlRef.current = tl;
 
-    const total = 100;
-
     gsap.delayedCall(0.05, () => {
       const itemHeight = numbers.children[0].getBoundingClientRect().height;
 
+      // Intro: bring "LOADING" up into view.
       tl.from(numbers, {
         y: itemHeight,
         ease: "power2.out",
       });
       tl.addLabel("wait");
-
-      tl.to(numbers, {
-        y: -(itemHeight * 25),
-        duration: 3,
-        ease: "expo.inOut",
-      });
 
       // When playback reaches "wait", GSAP pauses automatically.
       // If assets already finished loading by then, immediately
@@ -103,45 +88,31 @@ export default function Loader({ onComplete }) {
         }
       });
 
+      // Swap from "LOADING" to "READY".
       tl.to(numbers, {
-        y: -(itemHeight * total),
-        duration: 6,
+        y: -itemHeight,
+        duration: 0.8,
         ease: "expo.inOut",
       });
+
       tl.to(
-        numbers,
+        wrapper.querySelectorAll(".line"),
         {
-          y: -(itemHeight * (total + 1)),
-          ease: "power2.out",
+          yPercent: -100,
+          duration: 0.85,
+          ease: "power2.inOut",
+          stagger: 0.1,
+          onComplete: () => {
+            wrapper.style.display = "none";
+            onComplete?.();
+          },
         },
-        "+=0.25",
-      )
-        .to(
-          numbers,
-          {
-            y: -(itemHeight * (total + 2)),
-            ease: "power2.out",
-          },
-          "+=1",
-        )
-        .to(
-          wrapper.querySelectorAll(".line"),
-          {
-            yPercent: -100,
-            duration: 0.85,
-            ease: "power2.inOut",
-            stagger: 0.1,
-            onComplete: () => {
-              wrapper.style.display = "none";
-              onComplete?.();
-            },
-          },
-          "+=0.5",
-        );
+        "+=0.6",
+      );
 
       // Now that the whole sequence exists, kick it off. It'll run
       // the intro, then genuinely wait at "wait" for real asset load
-      // (via the progress effect above) unless already ready.
+      // unless already ready.
       tl.play();
     });
   });
@@ -210,18 +181,15 @@ export default function Loader({ onComplete }) {
               zIndex: 1001,
             }}
           >
-            {Array.from({ length: 101 }, (_, i) => (
-              <div
-                key={i}
-                style={{
-                  height: numHeight,
-                  lineHeight: numHeight,
-                  zIndex: 1001,
-                }}
-              >
-                {i}%
-              </div>
-            ))}
+            <div
+              style={{
+                height: numHeight,
+                lineHeight: numHeight,
+                zIndex: 1001,
+              }}
+            >
+              LOADING
+            </div>
             <div
               style={{
                 height: numHeight,
