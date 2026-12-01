@@ -37,7 +37,7 @@ export const skills = [
     icons: [2, 7, 8, 10, 14,]
   },
   {
-    name: "Creative Problem Solving",
+    name: "Product Thinking",
     sub: "Combining design, engineering, and product thinking to build practical solutions",
     icons: [15, 16, 11, 9]
   },
@@ -86,45 +86,135 @@ export const educationData = [
 export const projects = [
   {
     num: "01",
-    title: "Abuja Rentals",
-    desc: "A modern rental and property discovery platform built for the Abuja housing market. Designed to simplify apartment hunting, property listings, bookings, and communication between renters, agents, and property owners with a clean and scalable user experience.",
-    tags: ["Real Estate", "Full Stack", "Next.js"],
-    desktop_image: '/works/abuja-rentals-desktop.webp',
-    mobile_image: '/works/abuja-rentals-mobile.webp',
-
+    slug: "atelier",
+    title: "Atelier",
+    kind: "Marketplace · Full-Stack",
+    headline:
+      "A home for spatial creatives to publish portfolios, post case studies, and get hired.",
+    year: "2025",
+    role: "Product Design · Full-Stack Engineering",
+    cover: "/works/atelier-cover.jpg",
+    coverType: "photo",
+    links: [
+      { label: "Frontend repo", kind: "repo", href: "https://github.com/fash-io/Atelier-frontend" },
+      { label: "Backend repo", kind: "repo", href: "https://github.com/fash-io/Atelier-backend" },
+    ],
+    stack: {
+      Frontend: ["TanStack Start", "React", "TypeScript", "Tailwind"],
+      Backend: ["NestJS", "Prisma", "PostgreSQL", "Redis"],
+      Infra: ["S3 / ImageKit", "Socket.IO", "Swagger"],
+    },
+    highlights: [
+      "Individual & studio accounts with disciplines, skills, and public bio pages.",
+      "Works, projects, and jobs with applications, bookmarks, and collaboration invites.",
+      "Real-time messaging and notifications over WebSockets.",
+      "Free / Pro / Studio subscription tiers with billing transactions.",
+    ],
+    backend: {
+      label: "Auth & access control",
+      body: "Email OTP verification and password reset, bcrypt-hashed credentials, JWT sessions, rate-limited endpoints, Helmet hardening, and admin / moderator / user roles — all enforced on the server.",
+    },
   },
   {
     num: "02",
-    title: "ShowRoom",
-    desc: "A redesigned movie discovery and entertainment platform focused on immersive browsing, personalized collections, reviews, ratings, and social engagement. Built with performance, modern UI systems, and scalable backend architecture in mind.",
-    tags: ["Entertainment", "Web App", "NestJS"],
-    desktop_image: '/works/showroom-desktop.webp',
-    mobile_image: '/works/showroom-mobile.webp',
-
+    slug: "desk",
+    title: "Desk",
+    kind: "CRM · Full-Stack",
+    headline:
+      "A customer-work platform that turns enquiries into delivered work.",
+    year: "2025",
+    role: "Product Design · Full-Stack Engineering",
+    cover: "/works/desk-today.png",
+    coverType: "app",
+    links: [
+      { label: "Web repo", kind: "repo", href: "https://github.com/fash-io/desk-web" },
+      { label: "API repo", kind: "repo", href: "https://github.com/fash-io/desk-api" },
+    ],
+    stack: {
+      Frontend: ["React 19", "Vite", "TanStack Query", "Tailwind"],
+      Backend: ["NestJS", "Prisma", "PostgreSQL", "JWT"],
+      Infra: ["S3 Presigned", "NestJS Schedule", "Vitest"],
+    },
+    highlights: [
+      "One-action “Start client” moves lead → customer → deal → first-stage tasks in a single transaction.",
+      "Quote → invoice → payment lifecycle with money stored as integer kobo.",
+      "Duplicate detection using normalized phone numbers (returns 409 + the existing record).",
+      "Role-based workspaces (owner / admin / member) and a focused “Today” next-steps view.",
+    ],
+    backend: {
+      label: "Transactional “Start client”",
+      body: "Inside one DB transaction: normalize the phone, return 409 if a customer already exists, convert or create the lead, create the customer and deal, enter the first workflow stage (spawning its tasks), and write timeline entries — all-or-nothing, so a failure leaves nothing half-saved.",
+    },
   },
-  // {
-  //   num: "03",
-  //   title: "Vendor Marketplace",
-  //   desc: "A marketplace platform for Instagram clothing vendors across Nigeria, enabling product listings, custom orders, escrow-style payments, delivery coordination, and vendor storefront management in one unified system.",
-  //   tags: ["Marketplace", "E-Commerce", "Startup"],
-  // },
   {
     num: "03",
-    title: "Boma's Fashion House",
-    desc: "A marketplace platform for Instagram clothing vendors across Nigeria, enabling product listings, custom orders, escrow-style payments, delivery coordination, and vendor storefront management in one unified system.",
-    tags: ["Marketplace", "E-Commerce", "Startup"],
-    desktop_image: '/works/bfh-desktop.webp',
-    mobile_image: '/works/bfh-mobile.webp',
-
+    slug: "abuja-rentals",
+    title: "Abuja Rentals",
+    kind: "Real Estate · Full-Stack",
+    headline:
+      "Property discovery for the Abuja market — listings, bookings, and renter-agent messaging.",
+    year: "2025",
+    role: "Full-Stack Development",
+    cover: "/works/abuja-rentals-desktop.webp",
+    coverType: "photo",
+    links: [
+      { label: "Repository", kind: "repo", href: "https://github.com/JohnAmeh1/Abuja_Rentals" },
+    ],
+    stack: {
+      Frontend: ["Next.js", "React", "Tailwind"],
+      Backend: ["Next.js Server"],
+    },
+    highlights: [
+      "Listing and discovery flow for renters, agents, and property owners.",
+      "Booking and enquiry communication between renters and agents.",
+      "Responsive, image-led browsing experience.",
+    ],
   },
   {
     num: "04",
-    title: "Oflow",
-    desc: "A marketplace platform for Instagram clothing vendors across Nigeria, enabling product listings, custom orders, escrow-style payments, delivery coordination, and vendor storefront management in one unified system.",
-    tags: ["Marketplace", "E-Commerce", "Startup"],
-    desktop_image: '/works/oflow-desktop.png',
+    slug: "showroom",
+    title: "Showroom",
+    kind: "Entertainment · Full-Stack",
+    headline:
+      "Movie discovery with immersive browsing, collections, reviews, and ratings.",
+    year: "2024",
+    role: "Full-Stack Development",
+    cover: "/works/showroom-desktop.webp",
+    coverType: "photo",
+    links: [
+      { label: "Repository", kind: "repo", href: "https://github.com/fash-io/show-room" },
+    ],
+    stack: {
+      Frontend: ["React", "Tailwind"],
+      Backend: ["NestJS"],
+    },
+    highlights: [
+      "Personalized collections and watchlists.",
+      "Reviews, ratings, and social engagement.",
+      "Performance-minded browsing of large media catalogs.",
+    ],
   },
-
+  {
+    num: "05",
+    slug: "bomas-fashion-house",
+    title: "Boma's Fashion House",
+    kind: "E-Commerce · Marketplace",
+    headline:
+      "A storefront for Instagram clothing vendors — listings, custom orders, and delivery.",
+    year: "2024",
+    role: "Full-Stack Development",
+    cover: "/works/bfh-desktop.webp",
+    coverType: "photo",
+    stack: {
+      Frontend: ["React", "Tailwind"],
+      Backend: ["Node.js"],
+    },
+    highlights: [
+      "Vendor storefronts with product listings.",
+      "Custom order flow and delivery coordination.",
+      "Escrow-style payment handling.",
+    ],
+  },
 ];
 
 const H = [90, 270];
@@ -223,23 +313,11 @@ export const socialLinks = [
   { image: "/icons/linkedin.png", link: 'https://www.linkedin.com/in/favour-fasipe-1a69b732a/' },
   { image: "/icons/phone.svg", link: 'tel:+2349073165770' },
   { image: "/icons/whatsapp.svg", link: 'https://wa.me/2349073165770' },
-  // {image: "/icons/x.svg", link: 'https://x.com/favourfasi48'},
+  // { image: "/icons/x.svg", link: 'https://x.com/favourfasi48' },
 ]
 
 export const navLinks = ["about.tsx", "projects.tsx", "contact.tsx"];
-export const images = [
-  'hero/main_img_1.webp',
-  'hero/main_img_2.webp',
-  'hero/main_img_3.webp',
-  'hero/main_img_4.webp',
-  'hero/main_img_5.webp',
-  'hero/main_img_6.webp',
-  'hero/main_img_7.webp',
-  'hero/main_img_8.webp',
-  'hero/main_img_9.webp',
-  'hero/main_img_10.webp',
-  'hero/main_img_11.webp',
-]
+
 
 export const tools = [
   {

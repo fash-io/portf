@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { BLACK, BORDER, educationData, MID, WHITE_HOVER } from "../constants";
+import { BLACK, educationData, MID, WHITE_HOVER } from "../constants";
 import { useMobile } from "./MobileContext";
 
 export default function EducationSection() {

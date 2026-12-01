@@ -1,361 +1,693 @@
-import { useRef, useState } from "react";
-import gsap from "gsap";
-import {
-  BLACK,
-  WHITE,
-  MID,
-  projects,
-  ACCENT,
-  WHITE_HOVER,
-  BLACK_HOVER,
-  BORDER,
-} from "../constants";
-import { useGSAP } from "@gsap/react";
-import { useMobile } from "./MobileContext";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { ScrollSmoother } from "gsap/all";
+import { BLACK, WHITE, MID, BORDER, WHITE_HOVER, projects } from "../constants";
+
+const Arrow = ({ size = 18 }) => (
+  <svg
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    aria-hidden="true"
+  >
+    <path d="M16.5 7.5L6 18" />
+    <path
+      d="M8 6.18791C8 6.18791 16.0479 5.50949 17.2692 6.73079C18.4906 7.95209 17.812 16 17.812 16"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const stackPreview = (p) =>
+  [...(p.stack?.Frontend ?? []), ...(p.stack?.Backend ?? [])]
+    .slice(0, 4)
+    .join(" · ");
+
+const Cover = ({ p, lazy = true }) => (
+  <div className={`wk-cover wk-cover--${p.coverType}`}>
+    {p.coverType === "app" ? (
+      <div className="wk-device">
+        <img
+          src={p.cover}
+          alt={`${p.title} preview`}
+          loading={lazy ? "lazy" : "eager"}
+        />
+      </div>
+    ) : (
+      <img
+        src={p.cover}
+        alt={`${p.title} preview`}
+        loading={lazy ? "lazy" : "eager"}
+      />
+    )}
+  </div>
+);
 
 export default function ProjectsSection() {
-  const [active, setActive] = useState(0);
-  const isMobile = useMobile();
+  const [openIndex, setOpenIndex] = useState(null);
+  const closeBtnRef = useRef(null);
+  const triggerRef = useRef(null);
 
-  const screenRef = useRef(null);
-  const desktopRef = useRef(null);
-  const phoneWrapRef = useRef(null);
-  const prevHasMobileRef = useRef(!!projects[0]?.mobile_image);
+  const active = openIndex === null ? null : projects[openIndex];
 
-  const hasMobileImage = !!projects[active]?.mobile_image;
+  useEffect(() => {
+    if (openIndex === null) return;
 
-  useGSAP(() => {
-    const prevHad = prevHasMobileRef.current;
-    const nowHas = hasMobileImage;
-    prevHasMobileRef.current = nowHas;
+    triggerRef.current = document.activeElement;
+    const smoother = ScrollSmoother.get?.();
+    smoother?.paused(true);
 
-    const tl = gsap.timeline();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
 
-    gsap.set(desktopRef.current, {
-      transform: isMobile
-        ? "perspective(900px) rotateY(-10deg) rotateX(2deg)"
-        : "perspective(1400px) rotateY(-28deg) rotateX(-2deg)",
-    });
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpenIndex(null);
+    };
+    document.addEventListener("keydown", onKey);
 
-    tl.fromTo(
-      screenRef.current,
-      { opacity: 0, scale: 1.05, y: isMobile ? 20 : 0 },
-      { opacity: 1, scale: 1, y: 0, duration: 0.65, ease: "power3.out" },
-      0,
-    );
-
-    if (phoneWrapRef.current) {
-      if (!nowHas && prevHad) {
-        tl.to(
-          phoneWrapRef.current,
-          { opacity: 0, scale: 0.8, x: 30, duration: 0.3, ease: "power2.in" },
-          0,
-        );
-      } else if (nowHas && !prevHad) {
-        tl.fromTo(
-          phoneWrapRef.current,
-          { opacity: 0, scale: 0.82, x: 30 },
-          { opacity: 1, scale: 1, x: 0, duration: 0.42, ease: "power3.out" },
-          0.22,
-        );
-      } else if (nowHas) {
-        tl.fromTo(
-          phoneWrapRef.current,
-          { opacity: 0, scale: 1.04 },
-          { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" },
-          0.06,
-        );
-      }
-    }
-  }, [active, isMobile]);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+      smoother?.paused(false);
+      triggerRef.current?.focus?.();
+    };
+  }, [openIndex]);
 
   return (
-    <section
-      id="projects"
-      style={{
-        fontFamily: "'Bebas Neue', sans-serif",
-        minHeight: "100dvh",
-        color: BLACK,
-        overflow: "hidden",
-        borderBottom: isMobile ? "none" : "1px solid",
-        borderColor: BLACK,
-      }}
-    >
-      <div
-        style={{
-          padding: "5rem 3rem",
-          borderBottom: isMobile ? "none" : `1px solid ${BLACK}`,
-        }}
-      >
-        <div
-          className="pix"
-          style={{
-            fontSize: "0.65rem",
-            letterSpacing: "0.22em",
-            textTransform: "uppercase",
-            color: MID,
-            marginBottom: "1.2rem",
-          }}
-        >
-          03 / Projects
+    <section id="projects" className="wk-sec">
+      <div className="wk-header">
+        <div>
+          <div className="wk-eyebrow">03 / Selected Work</div>
+          <h1 className="wk-h1">
+            Selected <span className="wk-outline">Work.</span>
+          </h1>
         </div>
-        <h1
-          style={{
-            fontSize: isMobile
-              ? "clamp(3.5rem, 14vw, 6rem)"
-              : "clamp(4rem, 9vw, 8rem)",
-            lineHeight: 0.9,
-            textTransform: "uppercase",
-            fontWeight: 400,
-            color: BLACK,
-            margin: 0,
-          }}
-        >
-          SELECTED
-          <br />
-          <span
-            style={{ color: "transparent", WebkitTextStroke: `1.5px ${BLACK}` }}
-          >
-            WORK.
-          </span>
-        </h1>
+        <div className="wk-count">
+          {String(projects.length).padStart(2, "0")} Projects
+        </div>
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          flexDirection: isMobile ? "column" : "row",
-          minHeight: isMobile ? "auto" : "calc(100dvh - 14rem)",
-        }}
-      >
-        <div
-          style={{
-            order: isMobile ? 0 : 1,
-            position: "relative",
-            width: isMobile ? "100%" : "50%",
-            flexShrink: 0,
-            padding: isMobile ? "3rem 1.5rem 5rem" : "0",
-            display: "flex",
-            alignItems: isMobile ? "flex-start" : "center",
-            justifyContent: "center",
-          }}
-        >
+      <div className="wk-grid">
+        {projects.map((p, i) => (
+          <button
+            key={p.slug}
+            type="button"
+            className="wk-card"
+            onClick={() => setOpenIndex(i)}
+            aria-haspopup="dialog"
+          >
+            <Cover p={p} />
+
+            <div className="wk-meta">
+              <span className="wk-num">{p.num}</span>
+              <span>{p.kind}</span>
+              <span className="wk-year">{p.year}</span>
+            </div>
+
+            <h3 className="wk-title">{p.title}</h3>
+            <p className="wk-headline">{p.headline}</p>
+
+            <div className="wk-foot">
+              <span className="wk-stackline">{stackPreview(p)}</span>
+              <span className="wk-cta">
+                View case study <Arrow size={15} />
+              </span>
+            </div>
+          </button>
+        ))}
+      </div>
+
+      {active &&
+        createPortal(
           <div
-            style={{
-              position: "relative",
-              maxWidth: isMobile ? "none" : hasMobileImage ? "480px" : "560px",
-              transition: "max-width 0.55s cubic-bezier(0.4,0,0.2,1)",
-            }}
-            className={`${isMobile ? "w-full md:w-3/4" : "w-[78%]"}`}
+            className="wk-overlay"
+            role="presentation"
+            onClick={() => setOpenIndex(null)}
           >
             <div
-              ref={desktopRef}
-              style={{
-                borderRadius: isMobile ? "12px" : "14px",
-                border: `${isMobile ? 7 : 9}px solid #1a1a1a`,
-                outline: "1px solid #2e2e2e",
-                aspectRatio: "16/10",
-                overflow: "hidden",
-                background: "#161616",
-                transformOrigin: "center",
-                boxShadow: isMobile
-                  ? "-8px 16px 50px rgba(0,0,0,.45)"
-                  : "-24px 28px 70px rgba(0,0,0,.55)",
-              }}
+              className="wk-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="wk-modal-title"
+              onClick={(e) => e.stopPropagation()}
             >
-              <div
-                ref={screenRef}
-                key={active + "-desktop"}
-                style={{ width: "100%", height: "100%" }}
-              >
-                {projects[active].desktop_image ? (
-                  <img
-                    src={projects[active].desktop_image}
-                    alt=""
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      display: "block",
-                    }}
-                  />
-                ) : (
-                  <div
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      background: "#181818",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      color: WHITE,
-                      opacity: 0.12,
-                      fontSize: "2rem",
-                    }}
-                  >
-                    ◼
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div
-              ref={phoneWrapRef}
-              style={{
-                position: "absolute",
-                left: isMobile ? "0" : "-2rem",
-                bottom: isMobile ? "-2.5rem" : "-1rem",
-                width: isMobile ? "26%" : "28%",
-                aspectRatio: "9/19",
-                borderRadius: isMobile ? "18px" : "22px",
-                border: "6px solid #1a1a1a",
-                outline: "1px solid #2e2e2e",
-                overflow: "hidden",
-                background: "#161616",
-                boxShadow: "-8px 16px 42px rgba(0,0,0,.55)",
-                opacity: hasMobileImage ? 1 : 0,
-                pointerEvents: "none",
-              }}
-            >
-              <div
-                key={active + "-phone"}
-                style={{ width: "100%", height: "100%" }}
-              >
-                {projects[active].mobile_image ? (
-                  <img
-                    src={projects[active].mobile_image}
-                    alt=""
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "cover",
-                      display: "block",
-                    }}
-                  />
-                ) : (
-                  <div
-                    style={{
-                      width: "100%",
-                      height: "100%",
-                      background: "#181818",
-                    }}
-                  />
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div
-          style={{
-            flex: 1,
-            display: "flex",
-            flexDirection: "column",
-            borderRight: isMobile ? "none" : `1px solid ${BLACK}`,
-          }}
-        >
-          {projects.map((p, i) => {
-            const isActive = active === i;
-            return (
-              <div
-                key={p.title}
-                onClick={() => setActive(i)}
-                onMouseEnter={() => !isMobile && setActive(i)}
-                style={{
-                  flex: isMobile ? "none" : 1,
-                  padding: isMobile ? "1.6rem 3rem" : "0 2.5rem",
-                  borderBottom:
-                    i + 1 === projects.length ? "none" : `1px solid ${BORDER}`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  position: "relative",
-                  overflow: "hidden",
-                  background: isActive ? WHITE_HOVER : "transparent",
-                  transition: "background 0.25s ease",
-                  minHeight: isMobile ? "auto" : "0",
-                }}
-              >
-                {/* Active accent bar */}
-                <div
-                  style={{
-                    position: "absolute",
-                    left: 0,
-                    top: 0,
-                    bottom: 0,
-                    width: "3px",
-                    background: ACCENT,
-                    transform: isActive ? "scaleY(1)" : "scaleY(0)",
-                    transformOrigin: "bottom",
-                    transition: "transform 0.25s ease",
-                  }}
-                />
-
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "baseline",
-                    gap: "1rem",
-                  }}
+              <div className="wk-modal-bar">
+                <span className="wk-eyebrow" style={{ margin: 0 }}>
+                  {active.num} / Case study
+                </span>
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  className="wk-close"
+                  onClick={() => setOpenIndex(null)}
+                  aria-label="Close case study"
                 >
-                  <span
-                    style={{
-                      fontSize: "0.65rem",
-                      fontFamily: "monospace",
-                      color: MID,
-                      letterSpacing: "0.1em",
-                    }}
-                  >
-                    {p.num}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: isMobile
-                        ? "clamp(1.6rem, 6vw, 2.4rem)"
-                        : "clamp(1.5rem, 2.2vw, 3rem)",
-                      textTransform: "uppercase",
-                      color: isActive ? BLACK_HOVER : BLACK,
-                      letterSpacing: "0.02em",
-                      lineHeight: 1,
-                      transition: "color 0.2s ease",
-                    }}
-                  >
-                    {p.title}
-                  </span>
-                </div>
-
-                <span
-                  style={{
-                    fontSize: "1rem",
-                    color: ACCENT,
-                    opacity: isActive ? 1 : 0,
-                    transform: isActive ? "translateX(0)" : "translateX(-6px)",
-                    transition: "opacity 0.2s ease, transform 0.2s ease",
-                  }}
-                >
+                  Close
                   <svg
-                    xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 24 24"
-                    width="24"
-                    height="24"
-                    color="currentColor"
+                    width="16"
+                    height="16"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="1.5"
+                    strokeWidth="1.6"
                     strokeLinecap="round"
+                    aria-hidden="true"
                   >
-                    <path d="M16.5 7.5L6 18"></path>
-                    <path
-                      d="M8 6.18791C8 6.18791 16.0479 5.50949 17.2692 6.73079C18.4906 7.95209 17.812 16 17.812 16"
-                      strokeLinejoin="round"
-                    ></path>
+                    <path d="M6 6l12 12M18 6L6 18" />
                   </svg>
-                </span>
+                </button>
               </div>
-            );
-          })}
-        </div>
-      </div>
+
+              <div className="wk-modal-scroll">
+                <div className="wk-modal-inner">
+                  <div className="wk-meta">
+                    <span className="wk-num">{active.num}</span>
+                    <span>{active.kind}</span>
+                    <span className="wk-year">{active.year}</span>
+                  </div>
+
+                  <h2 id="wk-modal-title" className="wk-mtitle">
+                    {active.title}
+                  </h2>
+                  <p className="wk-mheadline">{active.headline}</p>
+
+                  <div className="wk-mbody">
+                    <div className="wk-mcover">
+                      <Cover p={active} lazy={false} />
+                      <p className="wk-mrole">
+                        {active.role} · {active.year}
+                      </p>
+
+                      {active.links?.length ? (
+                        <div className="wk-links">
+                          {active.links.map((l) => (
+                            <a
+                              key={l.href}
+                              className={`wk-link wk-link--${l.kind}`}
+                              href={l.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {l.label}
+                              <Arrow size={14} />
+                            </a>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+
+                    <div className="wk-info">
+                      <h4>What I built</h4>
+                      <ul>
+                        {active.highlights.map((h) => (
+                          <li key={h}>{h}</li>
+                        ))}
+                      </ul>
+
+                      {Object.entries(active.stack).map(([group, items]) => (
+                        <div className="wk-stackgroup" key={group}>
+                          <span className="wk-stacklabel">{group}</span>
+                          <div className="wk-chips">
+                            {items.map((item) => (
+                              <span className="wk-chip" key={item}>
+                                {item}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+
+                      {active.backend && (
+                        <div className="wk-callout">
+                          <span className="wk-callout-label">
+                            Backend · {active.backend.label}
+                          </span>
+                          <p>{active.backend.body}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
+
+      <style>{`
+        .wk-sec { color: ${BLACK}; }
+
+        .wk-header {
+          padding: 5rem 3rem 3rem;
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          gap: 2rem;
+          flex-wrap: wrap;
+          border-bottom: 1px solid ${BLACK};
+        }
+        .wk-eyebrow {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.65rem;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: ${MID};
+          margin-bottom: 1rem;
+        }
+        .wk-h1 {
+          font-family: 'mileast', sans-serif;
+          font-weight: 400;
+          text-transform: uppercase;
+          line-height: 0.88;
+          margin: 0;
+          font-size: clamp(3.5rem, 9vw, 8rem);
+        }
+        .wk-h1 .wk-outline {
+          color: transparent;
+          -webkit-text-stroke: 1.5px ${BLACK};
+        }
+        .wk-count {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.7rem;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+          color: ${MID};
+          white-space: nowrap;
+          padding-bottom: 0.6rem;
+        }
+
+        .wk-grid {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .wk-card {
+          appearance: none;
+          -webkit-appearance: none;
+          background: transparent;
+          border: none;
+          margin: 0;
+          font: inherit;
+          color: inherit;
+          width: 100%;
+          cursor: pointer;
+          text-align: left;
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          gap: 1.1rem;
+          padding: 2.5rem 3rem;
+          border-bottom: 1px solid ${BLACK};
+          transition: background 0.35s ease;
+          animation: wkCardIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes wkCardIn {
+          from { opacity: 0; transform: translateY(28px); }
+          to { opacity: 1; transform: none; }
+        }
+        .wk-card:nth-child(2) { animation-delay: 0.06s; }
+        .wk-card:nth-child(3) { animation-delay: 0.12s; }
+        .wk-card:nth-child(4) { animation-delay: 0.18s; }
+        .wk-card:nth-child(5) { animation-delay: 0.24s; }
+        .wk-card:nth-child(odd) {
+          border-right: 1px solid ${BLACK};
+        }
+        .wk-card:hover {
+          background: ${WHITE_HOVER};
+        }
+        .wk-card:focus-visible {
+          outline: 2px solid ${BLACK};
+          outline-offset: -4px;
+        }
+
+        .wk-cover {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 16 / 10;
+          overflow: hidden;
+          background: #e9e6df;
+          border: 1px solid rgba(10, 10, 10, 0.14);
+        }
+        .wk-cover img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top center;
+          display: block;
+          transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .wk-card:hover .wk-cover img {
+          transform: scale(1.045);
+        }
+        .wk-cover--app {
+          background: linear-gradient(165deg, #efece5 0%, #e2ded4 60%, #d6d2c7 100%);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .wk-device {
+          position: relative;
+          height: 84%;
+          aspect-ratio: 9 / 19.5;
+          border-radius: 16px;
+          border: 5px solid #1a1a1a;
+          overflow: hidden;
+          background: #0a0a0a;
+          box-shadow: 0 20px 55px rgba(0, 0, 0, 0.22);
+        }
+        .wk-device img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: top center;
+          display: block;
+        }
+
+        .wk-meta {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.62rem;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: ${MID};
+        }
+        .wk-meta .wk-num {
+          color: ${BLACK};
+        }
+        .wk-meta .wk-year {
+          margin-left: auto;
+        }
+
+        .wk-title {
+          font-family: 'Bebas Neue', sans-serif;
+          font-weight: 400;
+          font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+          line-height: 0.95;
+          letter-spacing: 0.01em;
+          text-transform: uppercase;
+          margin: 0;
+          color: ${BLACK};
+        }
+        .wk-headline {
+          font-family: 'DM Serif Display', serif;
+          font-style: italic;
+          font-size: clamp(1rem, 1.4vw, 1.2rem);
+          line-height: 1.45;
+          color: #2a2a2a;
+          margin: 0;
+          max-width: 46ch;
+        }
+
+        .wk-foot {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+          margin-top: auto;
+          padding-top: 0.4rem;
+        }
+        .wk-stackline {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.6rem;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: ${MID};
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .wk-cta {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          flex-shrink: 0;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.64rem;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: ${BLACK};
+          border-bottom: 1px solid transparent;
+          transition: border-color 0.25s ease, gap 0.25s ease;
+        }
+        .wk-card:hover .wk-cta {
+          border-color: ${BLACK};
+          gap: 0.7rem;
+        }
+
+        /* Modal */
+        .wk-overlay {
+          position: fixed;
+          inset: 0;
+          z-index: 30000;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 1.5rem;
+          background: rgba(10, 10, 10, 0.55);
+          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px);
+        }
+        .wk-modal {
+          display: flex;
+          flex-direction: column;
+          width: min(1040px, 100%);
+          max-height: 88vh;
+          background: ${WHITE};
+          border: 1px solid ${BLACK};
+          box-shadow: 0 40px 120px rgba(0, 0, 0, 0.4);
+          animation: wkModalIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+        @keyframes wkModalIn {
+          from { opacity: 0; transform: translateY(24px) scale(0.985); }
+          to { opacity: 1; transform: none; }
+        }
+        .wk-modal-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 1rem 1.5rem;
+          border-bottom: 1px solid ${BORDER};
+          background: ${WHITE};
+          flex-shrink: 0;
+        }
+        .wk-close {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          background: transparent;
+          border: 1px solid rgba(10, 10, 10, 0.3);
+          border-radius: 999px;
+          padding: 0.4rem 0.85rem;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.62rem;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: ${BLACK};
+          cursor: pointer;
+          transition: background 0.2s ease, color 0.2s ease;
+        }
+        .wk-close:hover {
+          background: ${BLACK};
+          color: ${WHITE};
+        }
+        .wk-modal-scroll {
+          overflow: auto;
+        }
+        .wk-modal-inner {
+          padding: 2rem 2.5rem 3rem;
+        }
+        .wk-mtitle {
+          font-family: 'mileast', sans-serif;
+          font-weight: 400;
+          text-transform: uppercase;
+          font-size: clamp(2.6rem, 6vw, 5rem);
+          line-height: 0.88;
+          margin: 0.9rem 0 0;
+          color: ${BLACK};
+        }
+        .wk-mheadline {
+          font-family: 'DM Serif Display', serif;
+          font-style: italic;
+          font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+          line-height: 1.45;
+          color: #2a2a2a;
+          max-width: 60ch;
+          margin: 0.9rem 0 0;
+        }
+        .wk-mbody {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 2.5rem;
+          align-items: start;
+          margin-top: 2rem;
+        }
+        .wk-mcover .wk-cover {
+          aspect-ratio: 16 / 11;
+        }
+        .wk-mrole {
+          margin: 0.9rem 0 0;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.62rem;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: ${MID};
+        }
+        .wk-links {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.6rem;
+          margin-top: 1.1rem;
+        }
+        .wk-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.45rem;
+          padding: 0.55rem 1rem;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.62rem;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          text-decoration: none;
+          border: 1px solid ${BLACK};
+          color: ${BLACK};
+          background: transparent;
+          transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+        .wk-link:hover {
+          transform: translateY(-1px);
+        }
+        .wk-link--repo:hover {
+          background: ${BLACK};
+          color: ${WHITE};
+        }
+        .wk-link--live {
+          background: ${BLACK};
+          color: ${WHITE};
+        }
+        .wk-link--live:hover {
+          background: #1f1f1f;
+        }
+        .wk-info h4 {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.62rem;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: ${MID};
+          margin: 0 0 0.9rem;
+        }
+        .wk-info ul {
+          list-style: none;
+          margin: 0 0 1.5rem;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 0.65rem;
+        }
+        .wk-info li {
+          display: flex;
+          gap: 0.65rem;
+          font-size: 0.95rem;
+          line-height: 1.5;
+          color: #2a2a2a;
+        }
+        .wk-info li::before {
+          content: '—';
+          color: ${MID};
+          flex-shrink: 0;
+        }
+        .wk-stackgroup {
+          display: flex;
+          gap: 1rem;
+          padding: 0.65rem 0;
+          border-top: 1px solid ${BORDER};
+        }
+        .wk-stacklabel {
+          width: 5.5rem;
+          flex-shrink: 0;
+          padding-top: 0.25rem;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.58rem;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: ${MID};
+        }
+        .wk-chips {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.4rem;
+        }
+        .wk-chip {
+          font-family: 'Space Mono', monospace;
+          font-size: 0.6rem;
+          letter-spacing: 0.04em;
+          padding: 0.28rem 0.6rem;
+          border: 1px solid rgba(10, 10, 10, 0.25);
+          border-radius: 999px;
+          color: ${BLACK};
+        }
+        .wk-callout {
+          margin-top: 1.5rem;
+          padding: 1.3rem 1.5rem;
+          background: ${BLACK};
+          color: ${WHITE};
+        }
+        .wk-callout-label {
+          display: block;
+          font-family: 'Space Mono', monospace;
+          font-size: 0.58rem;
+          letter-spacing: 0.16em;
+          text-transform: uppercase;
+          color: #cdc9bf;
+          margin-bottom: 0.65rem;
+        }
+        .wk-callout p {
+          margin: 0;
+          font-size: 0.92rem;
+          line-height: 1.6;
+          color: #e9e6df;
+        }
+
+        @media (max-width: 900px) {
+          .wk-grid {
+            grid-template-columns: 1fr;
+          }
+          .wk-card:nth-child(odd) {
+            border-right: none;
+          }
+          .wk-card {
+            padding: 2rem 1.5rem;
+          }
+          .wk-header {
+            padding: 4rem 1.5rem 2.5rem;
+          }
+        }
+        @media (max-width: 780px) {
+          .wk-overlay {
+            padding: 0;
+            align-items: stretch;
+          }
+          .wk-modal {
+            max-height: 100dvh;
+            height: 100dvh;
+            width: 100%;
+            border: none;
+          }
+          .wk-mbody {
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+          }
+          .wk-modal-inner {
+            padding: 1.5rem 1.5rem 2.5rem;
+          }
+        }
+      `}</style>
     </section>
   );
 }

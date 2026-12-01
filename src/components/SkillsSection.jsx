@@ -249,7 +249,7 @@ export default function SkillsSection() {
             background: BLACK,
             justifyContent: "center",
             position: "relative",
-            borderRadius: "25px",
+            borderRadius: 0,
           }}
           ref={iconsRef}
           className="m-2 md:mt-40"

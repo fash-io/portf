@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap");
 @import "tailwindcss";
 
 @font-face {
@@ -16,7 +16,7 @@
 }
 
 @theme {
-  --font-sans: "'Space Mono', monospace";
+  --font-sans: "Space Mono", monospace;
   --font-heading: "mileast", sans-serif;
   --font-secondary: "delicatus", sans-serif;
   --font-title: "Bebas Neue", sans-serif;

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { DIGITS, WHITE } from "../constants";
+import { useMobile } from "./MobileContext";
 
 const toRad = (deg) => (deg * Math.PI) / 180;
 

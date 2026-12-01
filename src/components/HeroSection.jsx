@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import Marquee from "./Marquee";
-import { BLACK, images, MID, navLinks } from "../constants";
+import { BLACK, MID, navLinks } from "../constants";
 import { useGSAP } from "@gsap/react";
 import { SplitText } from "gsap/all";
 import { useMobile } from "./MobileContext";
@@ -129,29 +129,6 @@ export default function HeroSection({ onReadyRegister, load }) {
         ease: "power1.inOut",
       });
     }
-
-    const container = imageRef.current;
-    const frames = container.querySelectorAll("img");
-    const hoverTl = gsap.timeline({ paused: true, repeat: -1 });
-
-    frames.forEach((frame, index) => {
-      if (index < frames.length - 1) {
-        hoverTl.set(frame, { display: "none" }, "+=0.12").set(
-          frames[index + 1],
-          {
-            display: "block",
-            x: () => gsap.utils.random(-20, 20),
-            y: () => gsap.utils.random(-20, 20),
-            skewX: () => gsap.utils.random(-5, 5),
-            skewY: () => gsap.utils.random(-5, 5),
-          },
-          "<",
-        );
-      }
-    });
-
-    container.addEventListener("mouseenter", () => hoverTl.play());
-    container.addEventListener("mouseleave", () => hoverTl.pause());
   }, []);
 
   return (
@@ -299,22 +276,17 @@ export default function HeroSection({ onReadyRegister, load }) {
               padding: "1rem",
             }}
           >
-            {images.map((src, i) => (
-              <img
-                key={i}
-                src={src}
-                alt="Portfolio"
-                loading="eager"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  display: i == 0 ? "inline" : "none",
-                  maskImage:
-                    "linear-gradient(to left, black 99%, transparent 100%)",
-                }}
-              />
-            ))}
+            <img
+              src={"hero/main_img_1.webp"}
+              alt="Akinola Fasipe"
+              loading="eager"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                display: "block",
+              }}
+            />
           </div>
           <div
             className="flex flex-col h-full justify-between"
