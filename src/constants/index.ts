@@ -11,6 +11,8 @@ export const BORDER = "#ddd";
 export const ACCENT = "#6f6f6f";
 export const ACCENT2 = "#fdcf06";
 
+export const EMAIL = "favourfasi46@gmail.com";
+
 export const skills = [
   {
     name: "Frontend Development",
@@ -91,11 +93,12 @@ export const projects = [
     kind: "Marketplace · Full-Stack",
     headline:
       "A home for spatial creatives to publish portfolios, post case studies, and get hired.",
-    year: "2025",
+    year: "2026",
     role: "Product Design · Full-Stack Engineering",
     cover: "/works/atelier-cover.jpg",
     coverType: "photo",
     links: [
+      { label: "Live site", kind: "live", href: "https://atelier-frontend-ruby.vercel.app" },
       { label: "Frontend repo", kind: "repo", href: "https://github.com/fash-io/Atelier-frontend" },
       { label: "Backend repo", kind: "repo", href: "https://github.com/fash-io/Atelier-backend" },
     ],
@@ -122,11 +125,12 @@ export const projects = [
     kind: "CRM · Full-Stack",
     headline:
       "A customer-work platform that turns enquiries into delivered work.",
-    year: "2025",
+    year: "2026",
     role: "Product Design · Full-Stack Engineering",
     cover: "/works/desk-today.png",
     coverType: "app",
     links: [
+      { label: "Live site", kind: "live", href: "https://northstar-desk.vercel.app" },
       { label: "Web repo", kind: "repo", href: "https://github.com/fash-io/desk-web" },
       { label: "API repo", kind: "repo", href: "https://github.com/fash-io/desk-api" },
     ],
@@ -153,16 +157,17 @@ export const projects = [
     kind: "Real Estate · Full-Stack",
     headline:
       "Property discovery for the Abuja market — listings, bookings, and renter-agent messaging.",
-    year: "2025",
+    year: "2026",
     role: "Full-Stack Development",
     cover: "/works/abuja-rentals-desktop.webp",
     coverType: "photo",
     links: [
+      { label: "Live site", kind: "live", href: "https://abuja-rentals.onrender.com" },
       { label: "Repository", kind: "repo", href: "https://github.com/JohnAmeh1/Abuja_Rentals" },
     ],
     stack: {
-      Frontend: ["Next.js", "React", "Tailwind"],
-      Backend: ["Next.js Server"],
+      Frontend: ["Django Templates", "Tailwind"],
+      Backend: ["Django Server"],
     },
     highlights: [
       "Listing and discovery flow for renters, agents, and property owners.",
@@ -182,11 +187,12 @@ export const projects = [
     cover: "/works/showroom-desktop.webp",
     coverType: "photo",
     links: [
+      { label: "Live site", kind: "live", href: "https://show-room-one.vercel.app" },
       { label: "Repository", kind: "repo", href: "https://github.com/fash-io/show-room" },
     ],
     stack: {
       Frontend: ["React", "Tailwind"],
-      Backend: ["NestJS"],
+      Backend: ["Firebase"],
     },
     highlights: [
       "Personalized collections and watchlists.",
@@ -194,27 +200,27 @@ export const projects = [
       "Performance-minded browsing of large media catalogs.",
     ],
   },
-  {
-    num: "05",
-    slug: "bomas-fashion-house",
-    title: "Boma's Fashion House",
-    kind: "E-Commerce · Marketplace",
-    headline:
-      "A storefront for Instagram clothing vendors — listings, custom orders, and delivery.",
-    year: "2024",
-    role: "Full-Stack Development",
-    cover: "/works/bfh-desktop.webp",
-    coverType: "photo",
-    stack: {
-      Frontend: ["React", "Tailwind"],
-      Backend: ["Node.js"],
-    },
-    highlights: [
-      "Vendor storefronts with product listings.",
-      "Custom order flow and delivery coordination.",
-      "Escrow-style payment handling.",
-    ],
-  },
+  // {
+  //   num: "05",
+  //   slug: "bomas-fashion-house",
+  //   title: "Boma's Fashion House",
+  //   kind: "E-Commerce · Marketplace",
+  //   headline:
+  //     "A storefront for Instagram clothing vendors — listings, custom orders, and delivery.",
+  //   year: "2024",
+  //   role: "Full-Stack Development",
+  //   cover: "/works/bfh-desktop.webp",
+  //   coverType: "photo",
+  //   stack: {
+  //     Frontend: ["React", "Tailwind"],
+  //     Backend: ["Node.js"],
+  //   },
+  //   highlights: [
+  //     "Vendor storefronts with product listings.",
+  //     "Custom order flow and delivery coordination.",
+  //     "Escrow-style payment handling.",
+  //   ],
+  // },
 ];
 
 const H = [90, 270];
@@ -315,6 +321,25 @@ export const socialLinks = [
   { image: "/icons/whatsapp.svg", link: 'https://wa.me/2349073165770' },
   // { image: "/icons/x.svg", link: 'https://x.com/favourfasi48' },
 ]
+
+// Replace the two drafts below with real quotes (client, teammate, or
+// instructor) and drop `draft: true`. The section renders as-is otherwise.
+export const testimonials = [
+  {
+    quote:
+      "Working with Favour felt like adding a senior teammate. Clear communication, thoughtful design decisions, and a build that shipped exactly as scoped — no surprises at handoff.",
+    name: "Client name",
+    role: "Founder · Startup",
+    draft: true,
+  },
+  {
+    quote:
+      "Asks the right questions before writing a line of code, then moves fast without cutting corners. The result looked better than the mockups and held up under real usage.",
+    name: "Client name",
+    role: "Product Lead · Agency",
+    draft: true,
+  },
+];
 
 export const navLinks = ["about.tsx", "projects.tsx", "contact.tsx"];
 

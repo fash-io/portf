@@ -9,6 +9,16 @@ export default function Loader({ onComplete }) {
   const wrapperRef = useRef(null);
   const tlRef = useRef(null);
   const readyRef = useRef(false);
+  const doneRef = useRef(false);
+
+  // Hard exit for the skip control — never waits on fonts or images.
+  const finish = () => {
+    if (doneRef.current) return;
+    doneRef.current = true;
+    tlRef.current?.kill();
+    if (wrapperRef.current) wrapperRef.current.style.display = "none";
+    onComplete?.();
+  };
   const ua = navigator.userAgent;
 
   const isSafari =
@@ -41,11 +51,13 @@ export default function Loader({ onComplete }) {
         img.src = src;
       });
 
-    Promise.all([document.fonts.ready, loadImage("hero/main_img_1.webp")]).then(
-      () => {
-        if (!cancelled) setReady(true);
-      },
-    );
+    // Never hold the page hostage: whichever comes first wins.
+    Promise.race([
+      Promise.all([document.fonts.ready, loadImage("hero/main_img_1.webp")]),
+      new Promise((resolve) => setTimeout(resolve, 2500)),
+    ]).then(() => {
+      if (!cancelled) setReady(true);
+    });
 
     return () => {
       cancelled = true;
@@ -66,7 +78,7 @@ export default function Loader({ onComplete }) {
     const numbers = loaderRef.current;
     const wrapper = wrapperRef.current;
 
-    const tl = gsap.timeline({ paused: true }).delay(0.5);
+    const tl = gsap.timeline({ paused: true });
     tlRef.current = tl;
 
     gsap.delayedCall(0.05, () => {
@@ -103,11 +115,13 @@ export default function Loader({ onComplete }) {
           ease: "power2.inOut",
           stagger: 0.1,
           onComplete: () => {
+            if (doneRef.current) return;
+            doneRef.current = true;
             wrapper.style.display = "none";
             onComplete?.();
           },
         },
-        "+=0.6",
+        "+=0.35",
       );
 
       // Now that the whole sequence exists, kick it off. It'll run
@@ -204,6 +218,39 @@ export default function Loader({ onComplete }) {
             </div>
           </div>
         </div>
+      </div>
+
+      <button
+        type="button"
+        onClick={finish}
+        aria-label="Skip intro"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 2000,
+          border: "none",
+          background: "transparent",
+          cursor: "pointer",
+          padding: 0,
+        }}
+      />
+
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: "1.5rem",
+          bottom: "1.5rem",
+          zIndex: 2001,
+          pointerEvents: "none",
+          fontFamily: "'Space Mono', monospace",
+          fontSize: "0.58rem",
+          letterSpacing: "0.18em",
+          textTransform: "uppercase",
+          color: "rgba(245, 243, 238, 0.45)",
+        }}
+      >
+        Click to skip
       </div>
     </div>
   );

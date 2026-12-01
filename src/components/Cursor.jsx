@@ -29,6 +29,9 @@ export default function Cursor() {
     const move = (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
+      // The native cursor is hidden, so make sure ours is visible from
+      // the first movement — don't wait for a window re-enter.
+      cursor.style.opacity = 1;
     };
 
     const onDocLeave = () => {

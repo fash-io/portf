@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { BLACK, MID, socialLinks, WHITE } from "../constants";
+import { BLACK, EMAIL, MID, socialLinks, WHITE } from "../constants";
 import { SplitText } from "gsap/all";
 import { LiveClock } from "./LiveClock";
 import { useMobile } from "./MobileContext";
@@ -70,12 +70,16 @@ export default function ContactSection() {
   }, []);
 
   return (
-    <div ref={footerRef} style={{ height: "100dvh" }}>
+    <div
+      ref={footerRef}
+      style={{ height: isMobile ? "auto" : "100dvh", minHeight: "100dvh" }}
+    >
       <section
         ref={containerRef}
         id="contact"
         style={{
-          height: "100%",
+          height: isMobile ? "auto" : "100%",
+          minHeight: isMobile ? "100dvh" : undefined,
           padding: "3rem",
           display: "flex",
           flexDirection: "column",
@@ -114,7 +118,7 @@ export default function ContactSection() {
             }}
             className="pix"
           >
-            05 / Get In Touch
+            06 / Get In Touch
           </div>
           <LiveClock />
         </div>
@@ -133,7 +137,9 @@ export default function ContactSection() {
             ref={headingRef}
             className="font-heading"
             style={{
-              fontSize: "clamp(3.5rem, 7vw, 8rem)",
+              fontSize: isMobile
+                ? "clamp(2.3rem, 10.5vw, 3.5rem)"
+                : "clamp(3.5rem, 7vw, 8rem)",
               lineHeight: 1.5,
               letterSpacing: "-0.02em",
               color: WHITE,
@@ -180,35 +186,78 @@ export default function ContactSection() {
             flexDirection: isMobile ? "column" : "row",
           }}
         >
-          <a
-            href="mailto:favourfasi46@gmail.com"
+          <div
             style={{
-              fontFamily: "'DM Serif Display', serif",
-              fontStyle: "italic",
-              fontSize: "clamp(1rem, 2vw, 1.6rem)",
-              color: "#aaa",
-              textDecoration: "none",
-              borderBottom: "0.5px solid #444",
-              paddingBottom: "0.25rem",
-              transition: "color 0.2s, border-color 0.2s",
+              display: "flex",
+              flexDirection: isMobile ? "column" : "row",
+              alignItems: isMobile ? "flex-start" : "center",
+              gap: isMobile ? "0.9rem" : "2rem",
             }}
-            onMouseEnter={(e) =>
-              gsap.to(e.currentTarget, {
-                color: WHITE,
-                borderColor: WHITE,
-                duration: 0.2,
-              })
-            }
-            onMouseLeave={(e) =>
-              gsap.to(e.currentTarget, {
-                color: "#aaa",
-                borderColor: "#444",
-                duration: 0.2,
-              })
-            }
           >
-            favourfasi46@gmail.com
-          </a>
+            <a
+              href={`mailto:${EMAIL}`}
+              style={{
+                fontFamily: "'DM Serif Display', serif",
+                fontStyle: "italic",
+                fontSize: "clamp(1rem, 2vw, 1.6rem)",
+                color: "#aaa",
+                textDecoration: "none",
+                borderBottom: "0.5px solid #444",
+                paddingBottom: "0.25rem",
+                transition: "color 0.2s, border-color 0.2s",
+              }}
+              onMouseEnter={(e) =>
+                gsap.to(e.currentTarget, {
+                  color: WHITE,
+                  borderColor: WHITE,
+                  duration: 0.2,
+                })
+              }
+              onMouseLeave={(e) =>
+                gsap.to(e.currentTarget, {
+                  color: "#aaa",
+                  borderColor: "#444",
+                  duration: 0.2,
+                })
+              }
+            >
+              {EMAIL}
+            </a>
+
+            <a
+              href="/cv.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pix"
+              style={{
+                fontSize: "0.62rem",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: MID,
+                textDecoration: "none",
+                borderBottom: "0.5px solid #444",
+                paddingBottom: "0.25rem",
+                whiteSpace: "nowrap",
+                transition: "color 0.2s, border-color 0.2s",
+              }}
+              onMouseEnter={(e) =>
+                gsap.to(e.currentTarget, {
+                  color: WHITE,
+                  borderColor: WHITE,
+                  duration: 0.2,
+                })
+              }
+              onMouseLeave={(e) =>
+                gsap.to(e.currentTarget, {
+                  color: MID,
+                  borderColor: "#444",
+                  duration: 0.2,
+                })
+              }
+            >
+              View CV
+            </a>
+          </div>
 
           <div
             style={{

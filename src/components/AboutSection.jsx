@@ -137,6 +137,28 @@ export default function AboutSection() {
           or experimenting with interaction design, I approach every project
           with curiosity, precision, and a strong attention to detail.
         </p>
+
+        <a
+          href="/cv.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{
+            alignSelf: "flex-start",
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "0.5rem",
+            fontFamily: "'Space Mono', monospace",
+            fontSize: "0.68rem",
+            letterSpacing: "0.16em",
+            textTransform: "uppercase",
+            color: BLACK,
+            textDecoration: "none",
+            borderBottom: `1px solid ${BLACK}`,
+            paddingBottom: "0.35rem",
+          }}
+        >
+          View CV / Résumé <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   );

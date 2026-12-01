@@ -246,7 +246,7 @@ export default function HeroSection({ onReadyRegister, load }) {
               >
                 Designing, Building
                 <br />
-                <em style={{ color: MID }}>and Scaling digital experinces.</em>
+                <em style={{ color: MID }}>and Scaling digital experiences.</em>
               </p>
             </div>
           </div>

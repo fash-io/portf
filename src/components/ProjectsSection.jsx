@@ -1,7 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ScrollSmoother } from "gsap/all";
-import { BLACK, WHITE, MID, BORDER, WHITE_HOVER, projects } from "../constants";
+import {
+  BLACK,
+  WHITE,
+  MID,
+  BORDER,
+  WHITE_HOVER,
+  projects,
+} from "../constants";
 
 const Arrow = ({ size = 18 }) => (
   <svg
@@ -283,7 +290,7 @@ export default function ProjectsSection() {
 
         .wk-grid {
           display: grid;
-          grid-template-columns: repeat(2, 1fr);
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .wk-card {
@@ -295,6 +302,7 @@ export default function ProjectsSection() {
           font: inherit;
           color: inherit;
           width: 100%;
+          min-width: 0;
           cursor: pointer;
           text-align: left;
           position: relative;
@@ -371,6 +379,7 @@ export default function ProjectsSection() {
         .wk-meta {
           display: flex;
           align-items: center;
+          flex-wrap: wrap;
           gap: 0.75rem;
           font-family: 'Space Mono', monospace;
           font-size: 0.62rem;
@@ -419,6 +428,7 @@ export default function ProjectsSection() {
           letter-spacing: 0.08em;
           text-transform: uppercase;
           color: ${MID};
+          min-width: 0;
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
@@ -656,7 +666,7 @@ export default function ProjectsSection() {
 
         @media (max-width: 900px) {
           .wk-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
           .wk-card:nth-child(odd) {
             border-right: none;

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Akinola Fasipe Favour — CV</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #0a0a0a;
+        --paper: #ffffff;
+        --muted: #6b6b6b;
+        --rule: #d8d5cd;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        background: #eae7e0;
+      }
+      body {
+        font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        font-size: 13.5px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      a:hover {
+        border-color: var(--ink);
+      }
+
+      .toolbar {
+        max-width: 820px;
+        margin: 1.25rem auto 0;
+        padding: 0 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .toolbar .back {
+        border: none;
+        color: var(--muted);
+      }
+      .toolbar .back:hover {
+        color: var(--ink);
+      }
+      .toolbar button {
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        padding: 0.55rem 1rem;
+        background: var(--ink);
+        color: #f5f3ee;
+        border: none;
+        cursor: pointer;
+      }
+      .toolbar button:hover {
+        background: #1f1f1f;
+      }
+
+      .sheet {
+        max-width: 820px;
+        margin: 1rem auto 3rem;
+        background: var(--paper);
+        padding: 3rem 3.25rem;
+        border: 1px solid var(--rule);
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.08);
+      }
+
+      .head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 2px solid var(--ink);
+      }
+      h1 {
+        font-family: "Bebas Neue", sans-serif;
+        font-weight: 400;
+        font-size: 3rem;
+        line-height: 0.92;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        max-width: 12ch;
+      }
+      .role {
+        margin-top: 0.6rem;
+        font-family: "Space Mono", monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .contact {
+        list-style: none;
+        text-align: right;
+        font-family: "Space Mono", monospace;
+        font-size: 0.66rem;
+        line-height: 1.9;
+        color: var(--ink);
+        flex-shrink: 0;
+      }
+      .contact a {
+        border-bottom-color: transparent;
+      }
+      .contact a:hover {
+        border-bottom-color: var(--ink);
+      }
+
+      section {
+        margin-top: 1.75rem;
+      }
+      h2 {
+        font-family: "Space Mono", monospace;
+        font-size: 0.6rem;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid var(--rule);
+        margin-bottom: 1rem;
+      }
+      .lede {
+        font-family: "DM Serif Display", Georgia, serif;
+        font-style: italic;
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: #2a2a2a;
+        max-width: 72ch;
+      }
+
+      .job {
+        margin-bottom: 1.1rem;
+        break-inside: avoid;
+      }
+      .job:last-child {
+        margin-bottom: 0;
+      }
+      .job-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1rem;
+      }
+      h3 {
+        font-size: 14.5px;
+        font-weight: 600;
+      }
+      .when {
+        font-family: "Space Mono", monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      ul {
+        list-style: none;
+        margin-top: 0.35rem;
+      }
+      li {
+        position: relative;
+        padding-left: 1rem;
+        margin-bottom: 0.25rem;
+      }
+      li::before {
+        content: "—";
+        position: absolute;
+        left: 0;
+        color: var(--muted);
+      }
+
+      .proj {
+        display: grid;
+        grid-template-columns: 7.5rem 1fr;
+        gap: 0.4rem 1rem;
+        padding: 0.5rem 0;
+        border-bottom: 1px solid var(--rule);
+        break-inside: avoid;
+      }
+      .proj:last-child {
+        border-bottom: none;
+      }
+      .proj-name {
+        font-weight: 600;
+      }
+      .proj-meta {
+        font-family: "Space Mono", monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.04em;
+        color: var(--muted);
+      }
+      .proj-meta a {
+        border-bottom-color: transparent;
+      }
+      .proj-meta a:hover {
+        border-bottom-color: var(--muted);
+      }
+
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+      .sub {
+        font-family: "Space Mono", monospace;
+        font-size: 0.62rem;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        margin-top: 0.25rem;
+      }
+      .skills {
+        margin-bottom: 0.55rem;
+        break-inside: avoid;
+      }
+      .skills span {
+        display: block;
+        font-family: "Space Mono", monospace;
+        font-size: 0.58rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.1rem;
+      }
+
+      footer {
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 2px solid var(--ink);
+        font-family: "Space Mono", monospace;
+        font-size: 0.6rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+      @media print {
+        html {
+          background: #fff;
+        }
+        .no-print {
+          display: none !important;
+        }
+        .sheet {
+          max-width: none;
+          margin: 0;
+          padding: 0;
+          border: none;
+          box-shadow: none;
+        }
+        body {
+          font-size: 10.5pt;
+        }
+        a {
+          border-bottom: none;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .sheet {
+          margin: 0.75rem;
+          padding: 1.75rem 1.5rem;
+        }
+        .head {
+          flex-direction: column;
+        }
+        .contact {
+          text-align: left;
+        }
+        .two {
+          grid-template-columns: 1fr;
+        }
+        .proj {
+          grid-template-columns: 1fr;
+          gap: 0.15rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar no-print">
+      <a class="back" href="/">← Back to portfolio</a>
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <main class="sheet">
+      <header class="head">
+        <div>
+          <h1>Akinola Fasipe Favour</h1>
+          <p class="role">Full-Stack Developer · UI/UX Designer</p>
+        </div>
+        <ul class="contact">
+          <li><a href="mailto:favourfasi46@gmail.com">favourfasi46@gmail.com</a></li>
+          <li><a href="tel:+2349073165770">+234 907 316 5770</a></li>
+          <li><a href="https://github.com/fash-io" target="_blank" rel="noopener">github.com/fash-io</a></li>
+          <li>
+            <a href="https://www.linkedin.com/in/favour-fasipe-1a69b732a/" target="_blank" rel="noopener">
+              linkedin.com/in/favour-fasipe
+            </a>
+          </li>
+          <li>Abuja, Nigeria · Open to remote</li>
+        </ul>
+      </header>
+
+      <section>
+        <h2>Profile</h2>
+        <p class="lede">
+          I design and build digital experiences that feel clean, intentional,
+          and alive — from polished interfaces to the systems powering them
+          underneath. My work sits between frontend engineering, visual design,
+          branding, and product thinking, with a focus on motion, structure,
+          usability, and experiences people actually remember.
+        </p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+
+        <div class="job">
+          <div class="job-head">
+            <h3>Freelance — Full-Stack Developer &amp; Designer</h3>
+            <span class="when">2025 — Present</span>
+          </div>
+          <ul>
+            <li>Design and ship full-stack products end to end: product design, frontend, backend, and deployment.</li>
+            <li>Built <strong>Atelier</strong>, a creative-work marketplace with portfolios, jobs, real-time messaging, and subscription billing (TanStack Start, React, NestJS, Prisma, PostgreSQL, Redis).</li>
+            <li>Built <strong>Desk</strong>, a client-work CRM with transactional lead-to-delivery workflows (React 19, TanStack Query, NestJS, Prisma, PostgreSQL).</li>
+            <li>Built <strong>Abuja Rentals</strong>, a property discovery and booking platform (Django, Tailwind).</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="job-head">
+            <h3>ABU Tech — Frontend &amp; Programming Instructor</h3>
+            <span class="when">2024 — Jan 2025 · Abuja</span>
+          </div>
+          <ul>
+            <li>Taught frontend development and programming fundamentals.</li>
+            <li>Mentored students from their first components to complete, working projects.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Selected Projects</h2>
+
+        <div class="proj">
+          <span class="proj-name">Atelier</span>
+          <span class="proj-meta">Marketplace · Full-Stack · 2026 — <a href="https://atelier-frontend-ruby.vercel.app" target="_blank" rel="noopener">atelier-frontend-ruby.vercel.app</a> · <a href="https://github.com/fash-io/Atelier-frontend" target="_blank" rel="noopener">GitHub</a></span>
+        </div>
+        <div class="proj">
+          <span class="proj-name">Desk</span>
+          <span class="proj-meta">CRM · Full-Stack · 2026 — <a href="https://northstar-desk.vercel.app" target="_blank" rel="noopener">northstar-desk.vercel.app</a> · <a href="https://github.com/fash-io/desk-web" target="_blank" rel="noopener">GitHub</a></span>
+        </div>
+        <div class="proj">
+          <span class="proj-name">Abuja Rentals</span>
+          <span class="proj-meta">Real Estate · Full-Stack · 2026 — <a href="https://abuja-rentals.onrender.com" target="_blank" rel="noopener">abuja-rentals.onrender.com</a> · <a href="https://github.com/JohnAmeh1/Abuja_Rentals" target="_blank" rel="noopener">GitHub</a></span>
+        </div>
+        <div class="proj">
+          <span class="proj-name">Showroom</span>
+          <span class="proj-meta">Entertainment · Full-Stack · 2024 — <a href="https://show-room-one.vercel.app" target="_blank" rel="noopener">show-room-one.vercel.app</a> · <a href="https://github.com/fash-io/show-room" target="_blank" rel="noopener">GitHub</a></span>
+        </div>
+      </section>
+
+      <section class="two">
+        <div>
+          <h2>Education</h2>
+          <div class="job-head">
+            <h3>B.Sc. Computer Science</h3>
+            <span class="when">Babcock University</span>
+          </div>
+          <p class="sub">Ilishan-Remo, Ogun State, Nigeria</p>
+        </div>
+
+        <div>
+          <h2>Skills</h2>
+          <p class="skills"><span>Frontend</span>React · Next.js · TypeScript · Tailwind CSS · GSAP</p>
+          <p class="skills"><span>Backend</span>NestJS · Prisma · PostgreSQL · Redis · Django · Firebase</p>
+          <p class="skills"><span>Design</span>Figma · Photoshop · Illustrator · Brand &amp; UI systems</p>
+          <p class="skills"><span>Tooling</span>Git · GitHub · Go · Python · VS Code</p>
+        </div>
+      </section>
+
+      <footer>References available on request.</footer>
+    </main>
+  </body>
+</html>

@@ -134,7 +134,7 @@ export default function SkillsSection() {
               marginBottom: "2rem",
             }}
           >
-            04 / Training.tsx
+            05 / Skills.tsx
           </div>
           <div
             className="font-heading"
@@ -257,7 +257,7 @@ export default function SkillsSection() {
           <h1
             style={{
               textAlign: "center",
-              fontSize: "clamp(8rem, 100vw, 8rem)",
+              fontSize: "clamp(4rem, 28vw, 8rem)",
               color: "transparent",
               WebkitTextStroke: `1.5px ${BLACK}`,
               zIndex: -1,
