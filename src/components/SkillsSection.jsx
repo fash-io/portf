@@ -157,14 +157,14 @@ export default function SkillsSection() {
             </div>
             <div className="rotate-12 hover:scale-150 hover:rotate-0 duration-300 w-fit mx-auto group">
               <img
-                src="/jack.png"
+                src="/jack.webp"
                 style={{
                   width: "15rem",
                 }}
                 className="object-cover"
               />
               <img
-                src="/jack_color.png"
+                src="/jack_color.webp"
                 style={{
                   width: "15rem",
                 }}

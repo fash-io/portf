@@ -1,14 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ScrollSmoother } from "gsap/all";
-import {
-  BLACK,
-  WHITE,
-  MID,
-  BORDER,
-  WHITE_HOVER,
-  projects,
-} from "../constants";
+import { BLACK, WHITE, MID, BORDER, WHITE_HOVER, projects } from "../constants";
 
 const Arrow = ({ size = 18 }) => (
   <svg
@@ -89,9 +82,9 @@ export default function ProjectsSection() {
     <section id="projects" className="wk-sec">
       <div className="wk-header">
         <div>
-          <div className="wk-eyebrow">03 / Selected Work</div>
+          <div className="wk-eyebrow">03 / Work</div>
           <h1 className="wk-h1">
-            Selected <span className="wk-outline">Work.</span>
+            Projects<span className="wk-outline">.</span>
           </h1>
         </div>
         <div className="wk-count">
