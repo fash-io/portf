@@ -98,7 +98,7 @@ export const projects = [
     cover: "/works/atelier-preview.webp",
     coverType: "photo",
     links: [
-      { label: "Live site", kind: "live", href: "https://atelier-frontend-ruby.vercel.app" },
+      // { label: "Live site", kind: "live", href: "https://atelier-frontend-ruby.vercel.app" },
       { label: "Frontend repo", kind: "repo", href: "https://github.com/fash-io/Atelier-frontend" },
       { label: "Backend repo", kind: "repo", href: "https://github.com/fash-io/Atelier-backend" },
     ],
@@ -130,7 +130,7 @@ export const projects = [
     cover: "/works/desk-today.webp",
     coverType: "app",
     links: [
-      { label: "Live site", kind: "live", href: "https://northstar-desk.vercel.app" },
+      // { label: "Live site", kind: "live", href: "https://northstar-desk.vercel.app" },
       { label: "Web repo", kind: "repo", href: "https://github.com/fash-io/desk-web" },
       { label: "API repo", kind: "repo", href: "https://github.com/fash-io/desk-api" },
     ],
